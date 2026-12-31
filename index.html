@@ -159,12 +159,18 @@ const sections=[
 let allLights=[];
 let currentRoom="";
 let transitionTimer=null;
+function resetTransition(){
+ const wave=document.getElementById("waterTransition");
+ clearTimeout(transitionTimer);
+ wave.classList.remove("play");
+ void wave.offsetWidth;
+}
 function openPanel(index,event){
  const section=sections[index];
  if(!section)return;
  const screen=document.getElementById("categoryScreen");
  const wave=document.getElementById("waterTransition");
- clearTimeout(transitionTimer);
+ resetTransition();
  let x=window.innerWidth/2;
  let y=window.innerHeight/2;
  if(event && Number.isFinite(event.clientX)){
@@ -173,8 +179,6 @@ function openPanel(index,event){
  }
  wave.style.setProperty("--wave-x",x+"px");
  wave.style.setProperty("--wave-y",y+"px");
- wave.classList.remove("play");
- void wave.offsetWidth;
  wave.classList.add("play");
  currentRoom="";
  document.getElementById("panelTitle").textContent=section.title;
@@ -185,9 +189,12 @@ function openPanel(index,event){
   renderRooms();
  }else{
   document.getElementById("commandArea").innerHTML=
-   '<h2>ESPACE DE COMMANDE</h2><p>'+section.details+'</p><div class="status">ESPACE À CONFIGURER</div>';
+   '<h2>ESPACE DE COMMANDE</h2><p>'+
+   section.details+
+   '</p><div class="status">ESPACE À CONFIGURER</div>';
  }
  screen.classList.add("open");
+ screen.scrollTop=0;
  document.body.style.overflow="hidden";
  transitionTimer=setTimeout(()=>{
   wave.classList.remove("play");
@@ -195,8 +202,12 @@ function openPanel(index,event){
 }
 function closePanel(){
  clearTimeout(transitionTimer);
- document.getElementById("waterTransition").classList.remove("play");
- document.getElementById("categoryScreen").classList.remove("open");
+ const screen=document.getElementById("categoryScreen");
+ const wave=document.getElementById("waterTransition");
+ screen.classList.remove("open");
+ wave.classList.remove("play");
+ void screen.offsetWidth;
+ void wave.offsetWidth;
  document.body.style.overflow="";
  currentRoom="";
 }

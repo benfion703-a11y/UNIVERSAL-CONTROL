@@ -63,7 +63,8 @@ h2{
  background:#222;
  cursor:pointer;
  isolation:isolate;
- box-shadow:0 0 5px #00d9ff,
+ box-shadow:
+ 0 0 5px #00d9ff,
  0 0 12px rgba(0,217,255,.55),
  0 0 22px rgba(160,0,255,.35);
  animation:neonPulse 4s ease-in-out infinite;
@@ -76,8 +77,11 @@ h2{
  z-index:3;
  border-radius:13px;
  border:2px solid transparent;
- background:linear-gradient(135deg,#00eaff,#a100ff,#ff32c8,#00eaff) border-box;
- -webkit-mask:linear-gradient(#fff 0 0) padding-box,
+ background:
+ linear-gradient(135deg,#00eaff,#a100ff,#ff32c8,#00eaff)
+ border-box;
+ -webkit-mask:
+ linear-gradient(#fff 0 0) padding-box,
  linear-gradient(#fff 0 0);
  -webkit-mask-composite:xor;
  mask-composite:exclude;
@@ -114,10 +118,12 @@ h2{
  position:absolute;
  inset:0;
  z-index:1;
- background:linear-gradient(to bottom,
- transparent 15%,
- rgba(0,0,0,.15) 40%,
- rgba(0,0,0,.92) 100%);
+ background:linear-gradient(
+  to bottom,
+  transparent 15%,
+  rgba(0,0,0,.15) 40%,
+  rgba(0,0,0,.92) 100%
+ );
  pointer-events:none;
 }
 .info{
@@ -169,7 +175,44 @@ footer{
  font-size:10px;
  margin:30px 0;
 }
-/* PAGE IMMERSIVE DES CATÉGORIES */
+/* EFFET VAGUE D'EAU */
+.water-transition{
+ position:fixed;
+ z-index:200;
+ pointer-events:none;
+ width:20px;
+ height:20px;
+ border-radius:50%;
+ left:50%;
+ top:50%;
+ opacity:0;
+ transform:translate(-50%,-50%) scale(0);
+ background:radial-gradient(
+  circle,
+  transparent 35%,
+  rgba(0,238,255,.75) 43%,
+  rgba(130,50,255,.45) 49%,
+  transparent 58%
+ );
+ filter:blur(2px);
+ box-shadow:0 0 25px rgba(0,220,255,.6);
+}
+.water-transition.play{
+ animation:waterWave .9s ease-out forwards;
+}
+@keyframes waterWave{
+ 0%{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(0);
+ }
+ 15%{opacity:1}
+ 75%{opacity:.8}
+ 100%{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(100);
+ }
+}
+/* ÉCRAN IMMERSIF */
 .category-screen{
  display:none;
  position:fixed;
@@ -180,11 +223,17 @@ footer{
 }
 .category-screen.open{
  display:block;
- animation:screenIn .45s ease;
+ animation:waterReveal .65s ease both;
 }
-@keyframes screenIn{
- from{opacity:0}
- to{opacity:1}
+@keyframes waterReveal{
+ from{
+  opacity:0;
+  filter:blur(12px);
+ }
+ to{
+  opacity:1;
+  filter:blur(0);
+ }
 }
 .category-background{
  position:fixed;
@@ -194,6 +243,7 @@ footer{
  background-position:center;
  background-repeat:no-repeat;
  transform:scale(1.02);
+ transition:background-image .3s;
 }
 .category-background:after{
  content:"";
@@ -304,14 +354,19 @@ footer{
  .category-heading{margin-top:17vh}
 }
 @media(prefers-reduced-motion:reduce){
- .card,.card::before,.category-screen{animation:none}
+ .card,.card::before,.category-screen,.water-transition{
+  animation:none;
+ }
 }
 </style>
 </head>
 <body>
+<!-- ONDE LUMINEUSE -->
+<div class="water-transition" id="waterTransition"></div>
 <header>
  <div class="hero-banner">
-  <img src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png"
+  <img
+   src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png"
    alt="DeLorean devant le cinéma UNIVERSAL CONTROL avec hoverboard">
  </div>
  <div class="logo">♛ MA MAISON CONNECTÉE</div>
@@ -319,7 +374,7 @@ footer{
 </header>
 <h2>MON UNIVERS</h2>
 <div class="grid">
- <div class="card" onclick="openPanel(0)">
+ <div class="card" onclick="openPanel(0,event)">
   <img src="https://smartstepautomation.com/images/smart_rgb_strip.webp" alt="Éclairage connecté">
   <div class="info">
    <strong>ÉCLAIRAGE</strong>
@@ -327,7 +382,7 @@ footer{
    <span>EXPLORER →</span>
   </div>
  </div>
- <div class="card" onclick="openPanel(1)">
+ <div class="card" onclick="openPanel(1,event)">
   <img src="https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840" alt="Télévision du salon">
   <div class="info">
    <strong>TV SALON</strong>
@@ -335,8 +390,9 @@ footer{
    <span>EXPLORER →</span>
   </div>
  </div>
- <div class="card" onclick="openPanel(2)">
-  <img src="https://www.passion-store.fr/media/cache/default/media/image/504d8f42-amenagement-veranda-salle-de-jeu.jpg.webp"
+ <div class="card" onclick="openPanel(2,event)">
+  <img
+   src="https://www.passion-store.fr/media/cache/default/media/image/504d8f42-amenagement-veranda-salle-de-jeu.jpg.webp"
    alt="Télévision de la véranda"
    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900'">
   <div class="info">
@@ -345,7 +401,7 @@ footer{
    <span>EXPLORER →</span>
   </div>
  </div>
- <div class="card" onclick="openPanel(3)">
+ <div class="card" onclick="openPanel(3,event)">
   <img src="https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png" alt="Cinéma maison">
   <div class="info">
    <strong>CINÉMA</strong>
@@ -353,7 +409,7 @@ footer{
    <span>EXPLORER →</span>
   </div>
  </div>
- <div class="card" onclick="openPanel(4)">
+ <div class="card" onclick="openPanel(4,event)">
   <img src="https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg" alt="Réseau et équipements">
   <div class="info">
    <strong>FREEBOX & RÉSEAU</strong>
@@ -361,8 +417,9 @@ footer{
    <span>EXPLORER →</span>
   </div>
  </div>
- <div class="card" onclick="openPanel(5)">
-  <img src="https://www.simplifitech.ai/security_img.png"
+ <div class="card" onclick="openPanel(5,event)">
+  <img
+   src="https://www.simplifitech.ai/security_img.png"
    alt="Caméra de surveillance"
    onerror="this.onerror=null;this.src='https://srikrishnatechnologies.com/images/cctv.png'">
   <div class="info">
@@ -371,7 +428,7 @@ footer{
    <span>EXPLORER →</span>
   </div>
  </div>
- <div class="card" onclick="openPanel(6)">
+ <div class="card" onclick="openPanel(6,event)">
   <img src="https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg" alt="Maison contemporaine">
   <div class="info">
    <strong>MAISON & MÉTÉO</strong>
@@ -387,7 +444,7 @@ footer{
 <footer>
  UNIVERSAL CONTROL · HOME AUTOMATION
 </footer>
-<!-- ÉCRAN IMMERSIF -->
+<!-- ÉCRAN DES CATÉGORIES -->
 <div class="category-screen" id="categoryScreen">
  <div class="category-background" id="categoryBackground"></div>
  <div class="category-content">
@@ -453,19 +510,41 @@ const sections=[
   image:"https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg"
  }
 ];
-function openPanel(index){
+let opening=false;
+function openPanel(index,event){
+ if(opening)return;
+ opening=true;
  const section=sections[index];
- document.getElementById("panelTitle").textContent=section.title;
- document.getElementById("panelDescription").textContent=section.description;
- document.getElementById("panelDetails").textContent=section.details;
- const background=document.getElementById("categoryBackground");
- background.style.backgroundImage="url('"+section.image+"')";
- document.getElementById("categoryScreen").classList.add("open");
- document.body.style.overflow="hidden";
+ const wave=document.getElementById("waterTransition");
+ let x=window.innerWidth/2;
+ let y=window.innerHeight/2;
+ if(event && Number.isFinite(event.clientX)){
+  x=event.clientX;
+  y=event.clientY;
+ }
+ wave.style.left=x+"px";
+ wave.style.top=y+"px";
+ wave.classList.remove("play");
+ void wave.offsetWidth;
+ wave.classList.add("play");
+ setTimeout(function(){
+  document.getElementById("panelTitle").textContent=section.title;
+  document.getElementById("panelDescription").textContent=section.description;
+  document.getElementById("panelDetails").textContent=section.details;
+  document.getElementById("categoryBackground").style.backgroundImage=
+   "url('"+section.image+"')";
+  document.getElementById("categoryScreen").classList.add("open");
+  document.body.style.overflow="hidden";
+  opening=false;
+ },350);
+ setTimeout(function(){
+  wave.classList.remove("play");
+ },1100);
 }
 function closePanel(){
  document.getElementById("categoryScreen").classList.remove("open");
  document.body.style.overflow="";
+ opening=false;
 }
 function updateDate(){
  document.getElementById("date").textContent=

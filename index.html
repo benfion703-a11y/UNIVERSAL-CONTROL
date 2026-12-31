@@ -1,1 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>UNIVERSAL CONTROL</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080808;
+ color:#f5f0e5;
+ font-family:Arial,sans-serif;
+ padding:22px;
+}
+header{
+ border-bottom:1px solid #b99a55;
+ padding:18px 0 25px;
+}
+.logo{color:#d8b66d;letter-spacing:5px;font-size:12px}
+h1{font-size:29px;letter-spacing:2px;margin:12px 0}
+.date{color:#aaa;font-size:13px}
+h2{font-size:17px;color:#d8b66d;margin:30px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{
+ background:linear-gradient(145deg,#202020,#101010);
+ border:1px solid #38332a;
+ border-radius:15px;
+ padding:20px 12px;
+ min-height:125px;
+ text-align:center;
+}
+.card .emoji{font-size:29px}
+.card strong{display:block;margin-top:12px;font-size:14px}
+.card small{display:block;color:#999;margin-top:7px}
+.status{color:#d8b66d;font-size:12px}
+footer{text-align:center;color:#777;font-size:11px;margin:35px 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">♛ MA MAISON CONNECTÉE</div>
+ <h1>UNIVERSAL CONTROL</h1>
+ <div class="date" id="date"></div>
+</header>
 
+<h2>MON UNIVERS</h2>
+<div class="grid">
+ <div class="card"><div class="emoji">💡</div><strong>ÉCLAIRAGE</strong><small>Philips Hue</small><span class="status">À CONNECTER</span></div>
+ <div class="card"><div class="emoji">📺</div><strong>TÉLÉVISION</strong><small>Samsung Neo QLED</small><span class="status">À CONNECTER</span></div>
+ <div class="card"><div class="emoji">🎬</div><strong>CINÉMA</strong><small>Onkyo 5.1.2</small><span class="status">À CONNECTER</span></div>
+ <div class="card"><div class="emoji">📡</div><strong>FREEBOX</strong><small>Freebox Pop</small><span class="status">À CONNECTER</span></div>
+ <div class="card"><div class="emoji">🌡️</div><strong>CONFORT</strong><small>Température</small><span class="status">À CONFIGURER</span></div>
+ <div class="card"><div class="emoji">🌤️</div><strong>MÉTÉO</strong><small>Ma maison</small><span class="status">À CONNECTER</span></div>
+</div>
+
+<h2>TABLEAU DE BORD</h2>
+<div class="card">
+ <div class="emoji">🏡</div>
+ <strong>BIENVENUE CHEZ VOUS</strong>
+ <small>Votre maison, un seul centre de commande.</small>
+</div>
+
+<footer>UNIVERSAL CONTROL · HOME AUTOMATION</footer>
+
+<script>
+function updateDate(){
+ document.getElementById("date").textContent=
+ new Date().toLocaleString("fr-FR",{
+ weekday:"long",day:"numeric",month:"long",
+ hour:"2-digit",minute:"2-digit"
+ });
+}
+updateDate();
+setInterval(updateDate,60000);
+</script>
+</body>
+</html>

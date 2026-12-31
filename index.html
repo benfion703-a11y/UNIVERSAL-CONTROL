@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>UNIVERSAL CONTROL</title>
-
 <style>
 *{box-sizing:border-box}
 body{
@@ -154,84 +153,76 @@ footer{
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">♛ MA MAISON CONNECTÉE</div>
  <h1>UNIVERSAL CONTROL</h1>
  <div class="date" id="date"></div>
 </header>
-
 <h2>MON UNIVERS</h2>
-
 <div class="grid">
-
-<div class="card" onclick="openPanel(0)">
- <img src="https://www.philips-hue.com/pt-br/products/_jcr_content/root/responsivegrid/section_component_20_468519942/responsivegrid/story_cards_componen_474207854/item_1588858995926.signifyimg.82.1280.png/1718806132818.png" alt="Éclairage connecté">
- <div class="info">
-  <strong>ÉCLAIRAGE</strong>
-  <small>Philips Hue · Ambiances lumineuses</small>
-  <span>EXPLORER →</span>
+ <div class="card" onclick="openPanel(0)">
+  <img src="https://smartstepautomation.com/images/smart_rgb_strip.webp"
+       alt="Salon connecté avec éclairage LED violet et bleu">
+  <div class="info">
+   <strong>ÉCLAIRAGE</strong>
+   <small>Philips Hue · Ambiances lumineuses</small>
+   <span>EXPLORER →</span>
+  </div>
+ </div>
+ <div class="card" onclick="openPanel(1)">
+  <img src="https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840"
+       alt="Téléviseur intégré dans un salon moderne">
+  <div class="info">
+   <strong>TÉLÉVISION</strong>
+   <small>Samsung Neo QLED</small>
+   <span>EXPLORER →</span>
+  </div>
+ </div>
+ <div class="card" onclick="openPanel(2)">
+  <img src="https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png"
+       alt="Salle de cinéma privée Dolby Atmos">
+  <div class="info">
+   <strong>CINÉMA</strong>
+   <small>Onkyo · Home cinéma 5.1.2</small>
+   <span>EXPLORER →</span>
+  </div>
+ </div>
+ <div class="card" onclick="openPanel(3)">
+  <img src="https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg"
+       alt="Baie technique et équipements réseau">
+  <div class="info">
+   <strong>FREEBOX & RÉSEAU</strong>
+   <small>Freebox Pop · Connexion</small>
+   <span>EXPLORER →</span>
+  </div>
+ </div>
+ <div class="card" onclick="openPanel(4)">
+  <img src="https://dvspolska.pl/img/cms/grafiki/grafiki%20opis%C3%B3w%20produkt%C3%B3w/SERIA%20SmartLine/kamery%20kopu%C5%82owe/kamera_zewn%C4%99trzna_IP.jpg"
+       alt="Caméra de surveillance sur maison moderne">
+  <div class="info">
+   <strong>CAMÉRA</strong>
+   <small>Surveillance · Sécurité</small>
+   <span>EXPLORER →</span>
+  </div>
+ </div>
+ <div class="card" onclick="openPanel(5)">
+  <img src="https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg"
+       alt="Maison contemporaine avec piscine éclairée">
+  <div class="info">
+   <strong>MAISON & MÉTÉO</strong>
+   <small>Extérieur · Informations</small>
+   <span>EXPLORER →</span>
+  </div>
  </div>
 </div>
-
-<div class="card" onclick="openPanel(1)">
- <img src="https://www.smartworld.it/images/2026/05/13/Samsung-QE65QN74FATXZT-Processor-Upscaling-Tecnologia_1200x675.jpg" alt="Télévision">
- <div class="info">
-  <strong>TÉLÉVISION</strong>
-  <small>Samsung Neo QLED</small>
-  <span>EXPLORER →</span>
- </div>
-</div>
-
-<div class="card" onclick="openPanel(2)">
- <img src="https://lirp.cdn-website.com/00f3417e/dms3rep/multi/opt/Sala_cinema_privata_202604261801-1920w.jpeg" alt="Cinéma privé">
- <div class="info">
-  <strong>CINÉMA</strong>
-  <small>Onkyo · Home cinéma 5.1.2</small>
-  <span>EXPLORER →</span>
- </div>
-</div>
-
-<div class="card" onclick="openPanel(3)">
- <img src="https://mgmall.s3.amazonaws.com/img/022026/9689d734372b6d55b005a13c005b3a46530e447a.jpg" alt="Réseau domestique">
- <div class="info">
-  <strong>FREEBOX</strong>
-  <small>Freebox Pop · Réseau</small>
-  <span>EXPLORER →</span>
- </div>
-</div>
-
-<div class="card" onclick="openPanel(4)">
- <img src="https://www.avconceptproducts.com/images/climatisation/domotique-control4.webp" alt="Domotique confort">
- <div class="info">
-  <strong>CONFORT</strong>
-  <small>Température · Maison</small>
-  <span>EXPLORER →</span>
- </div>
-</div>
-
-<div class="card" onclick="openPanel(5)">
- <img src="https://gritinsurance.com/hubfs/5%20High-Value%20Home%20Insurance%20Differences%20Every%20Homeowner%20Should%20Know.jpeg" alt="Maison et jardin">
- <div class="info">
-  <strong>MAISON & MÉTÉO</strong>
-  <small>Extérieur · Informations</small>
-  <span>EXPLORER →</span>
- </div>
-</div>
-
-</div>
-
 <div class="banner">
  <strong>♛ UNIVERSAL CONTROL ♛</strong>
  <p>Votre maison. Votre univers. Un seul contrôle.</p>
 </div>
-
 <footer>
  UNIVERSAL CONTROL · HOME AUTOMATION
 </footer>
-
 <div class="modal" id="modal" onclick="closeOutside(event)">
  <div class="panel">
   <img id="panelImage" src="" alt="">
@@ -243,17 +234,15 @@ footer{
   </div>
  </div>
 </div>
-
 <script>
 const sections=[
  ["ÉCLAIRAGE","Philips Hue : gestion des lumières, couleurs, intensité et ambiances de la maison."],
  ["TÉLÉVISION","Samsung Neo QLED : préparation des commandes TV et des sources compatibles."],
  ["CINÉMA","Onkyo : préparation du contrôle du volume, des entrées et du système home cinéma."],
- ["FREEBOX","Freebox Pop : espace dédié au multimédia et aux fonctions réseau compatibles."],
- ["CONFORT","Préparation du contrôle des équipements de confort compatibles."],
+ ["FREEBOX & RÉSEAU","Freebox Pop : espace dédié au multimédia et aux fonctions réseau compatibles."],
+ ["CAMÉRA","Espace dédié à la visualisation et à la gestion des caméras compatibles."],
  ["MAISON & MÉTÉO","Informations extérieures et météo de la maison."]
 ];
-
 function openPanel(index){
  document.getElementById("panelTitle").textContent=sections[index][0];
  document.getElementById("panelDescription").textContent=sections[index][1];
@@ -270,13 +259,15 @@ function closeOutside(event){
 function updateDate(){
  document.getElementById("date").textContent=
  new Date().toLocaleString("fr-FR",{
- weekday:"long",day:"numeric",month:"long",
- hour:"2-digit",minute:"2-digit"
+ weekday:"long",
+ day:"numeric",
+ month:"long",
+ hour:"2-digit",
+ minute:"2-digit"
  });
 }
 updateDate();
 setInterval(updateDate,60000);
 </script>
-
 </body>
 </html>

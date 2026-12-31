@@ -8,148 +8,69 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- padding:20px;
- background:#080808;
- color:#f5f0e5;
+ margin:0;padding:20px;
+ background:#080808;color:#f5f0e5;
  font-family:Arial,sans-serif;
 }
-header{
- padding:20px 0 25px;
- border-bottom:1px solid #b99a55;
-}
-.logo{
- color:#d8b66d;
- letter-spacing:5px;
- font-size:11px;
-}
-h1{
- font-size:27px;
- letter-spacing:2px;
- margin:13px 0;
-}
+header{padding:20px 0 25px;border-bottom:1px solid #b99a55}
+.logo{color:#d8b66d;letter-spacing:5px;font-size:11px}
+h1{font-size:27px;letter-spacing:2px;margin:13px 0}
 .date{color:#aaa;font-size:13px}
-h2{
- color:#d8b66d;
- font-size:15px;
- letter-spacing:3px;
- margin:30px 0 16px;
-}
+h2{color:#d8b66d;font-size:15px;letter-spacing:3px;margin:30px 0 16px}
 .grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:13px;
 }
 .card{
- position:relative;
- height:190px;
- overflow:hidden;
- border:1px solid #a48a50;
- border-radius:15px;
- background:#222;
- cursor:pointer;
+ position:relative;height:190px;overflow:hidden;
+ border:1px solid #a48a50;border-radius:15px;
+ background:#222;cursor:pointer;
 }
 .card img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
+ width:100%;height:100%;
+ object-fit:cover;display:block;
  transition:transform .4s;
 }
 .card:active img{transform:scale(1.05)}
 .card:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(
- to bottom,
- transparent 15%,
- rgba(0,0,0,.15) 40%,
- rgba(0,0,0,.92) 100%
- );
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(to bottom,transparent 15%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.92) 100%);
 }
-.info{
- position:absolute;
- z-index:2;
- bottom:14px;
- left:13px;
- right:10px;
-}
-.info strong{
- display:block;
- color:#f0d18a;
- font-size:15px;
- letter-spacing:2px;
-}
-.info small{
- display:block;
- color:#eee;
- font-size:11px;
- margin-top:7px;
-}
-.info span{
- display:block;
- color:#d8b66d;
- font-size:9px;
- margin-top:8px;
- letter-spacing:1px;
-}
+.info{position:absolute;z-index:2;bottom:14px;left:13px;right:10px}
+.info strong{display:block;color:#f0d18a;font-size:14px;letter-spacing:1.5px}
+.info small{display:block;color:#eee;font-size:11px;margin-top:7px}
+.info span{display:block;color:#d8b66d;font-size:9px;margin-top:8px;letter-spacing:1px}
 .banner{
- margin-top:23px;
- padding:25px 12px;
- text-align:center;
- border:1px solid #79643c;
- border-radius:15px;
+ margin-top:23px;padding:25px 12px;text-align:center;
+ border:1px solid #79643c;border-radius:15px;
  background:linear-gradient(135deg,#252016,#101010);
 }
 .banner strong{color:#d8b66d;letter-spacing:3px}
 .banner p{color:#aaa;font-size:12px}
-footer{
- text-align:center;
- color:#777;
- font-size:10px;
- margin:30px 0;
-}
+footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
 .modal{
- display:none;
- position:fixed;
- inset:0;
- z-index:10;
- background:rgba(0,0,0,.88);
- padding:22px;
- align-items:center;
- justify-content:center;
+ display:none;position:fixed;inset:0;z-index:10;
+ background:rgba(0,0,0,.88);padding:22px;
+ align-items:center;justify-content:center;
 }
 .modal.open{display:flex}
 .panel{
- width:100%;
- max-width:450px;
- background:#171717;
- border:1px solid #b99a55;
- border-radius:16px;
- overflow:hidden;
+ width:100%;max-width:450px;background:#171717;
+ border:1px solid #b99a55;border-radius:16px;overflow:hidden;
 }
-.panel img{
- width:100%;
- height:210px;
- object-fit:cover;
-}
+.panel img{width:100%;height:210px;object-fit:cover}
 .panel-content{padding:20px}
-.panel h3{
- color:#e4c47d;
- letter-spacing:2px;
- margin-top:0;
-}
+.panel h3{color:#e4c47d;letter-spacing:2px;margin-top:0}
 .panel p{color:#bbb;font-size:14px;line-height:1.6}
 .panel button{
- width:100%;
- padding:14px;
- margin-top:10px;
- border:1px solid #b99a55;
- border-radius:9px;
- background:#282216;
- color:#f2d38a;
- font-size:13px;
+ width:100%;padding:14px;margin-top:10px;
+ border:1px solid #b99a55;border-radius:9px;
+ background:#282216;color:#f2d38a;font-size:13px;
+}
+@media(max-width:360px){
+ body{padding:12px}
+ .card{height:165px}
 }
 </style>
 </head>
@@ -162,8 +83,7 @@ footer{
 <h2>MON UNIVERS</h2>
 <div class="grid">
  <div class="card" onclick="openPanel(0)">
-  <img src="https://smartstepautomation.com/images/smart_rgb_strip.webp"
-       alt="Salon connecté avec éclairage LED violet et bleu">
+  <img src="https://smartstepautomation.com/images/smart_rgb_strip.webp" alt="Éclairage connecté">
   <div class="info">
    <strong>ÉCLAIRAGE</strong>
    <small>Philips Hue · Ambiances lumineuses</small>
@@ -171,46 +91,49 @@ footer{
   </div>
  </div>
  <div class="card" onclick="openPanel(1)">
-  <img src="https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840"
-       alt="Téléviseur intégré dans un salon moderne">
+  <img src="https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840" alt="Télévision du salon">
   <div class="info">
-   <strong>TÉLÉVISION</strong>
-   <small>Samsung Neo QLED</small>
+   <strong>TV SALON</strong>
+   <small>Samsung Neo QLED · Salon</small>
    <span>EXPLORER →</span>
   </div>
  </div>
  <div class="card" onclick="openPanel(2)">
-  <img src="https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png"
-       alt="Salle de cinéma privée Dolby Atmos">
+  <img src="https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840" alt="Télévision de la véranda">
+  <div class="info">
+   <strong>TV VÉRANDA</strong>
+   <small>Samsung · Véranda</small>
+   <span>EXPLORER →</span>
+  </div>
+ </div>
+ <div class="card" onclick="openPanel(3)">
+  <img src="https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png" alt="Cinéma maison">
   <div class="info">
    <strong>CINÉMA</strong>
    <small>Onkyo · Home cinéma 5.1.2</small>
    <span>EXPLORER →</span>
   </div>
  </div>
- <div class="card" onclick="openPanel(3)">
-  <img src="https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg"
-       alt="Baie technique et équipements réseau">
+ <div class="card" onclick="openPanel(4)">
+  <img src="https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg" alt="Réseau et équipements">
   <div class="info">
    <strong>FREEBOX & RÉSEAU</strong>
    <small>Freebox Pop · Connexion</small>
    <span>EXPLORER →</span>
   </div>
  </div>
- <div class="card" onclick="openPanel(4)">
-  <img
-   src="https://www.simplifitech.ai/security_img.png"
-   alt="Caméra de surveillance sur maison moderne"
-   onerror="this.onerror=null;this.src='https://srikrishnatechnologies.com/images/cctv.png'">
+ <div class="card" onclick="openPanel(5)">
+  <img src="https://www.simplifitech.ai/security_img.png"
+       alt="Caméra de surveillance"
+       onerror="this.onerror=null;this.src='https://srikrishnatechnologies.com/images/cctv.png'">
   <div class="info">
    <strong>CAMÉRA</strong>
    <small>Surveillance · Sécurité</small>
    <span>EXPLORER →</span>
   </div>
  </div>
- <div class="card" onclick="openPanel(5)">
-  <img src="https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg"
-       alt="Maison contemporaine avec piscine éclairée">
+ <div class="card" onclick="openPanel(6)">
+  <img src="https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg" alt="Maison contemporaine">
   <div class="info">
    <strong>MAISON & MÉTÉO</strong>
    <small>Extérieur · Informations</small>
@@ -222,9 +145,7 @@ footer{
  <strong>♛ UNIVERSAL CONTROL ♛</strong>
  <p>Votre maison. Votre univers. Un seul contrôle.</p>
 </div>
-<footer>
- UNIVERSAL CONTROL · HOME AUTOMATION
-</footer>
+<footer>UNIVERSAL CONTROL · HOME AUTOMATION</footer>
 <div class="modal" id="modal" onclick="closeOutside(event)">
  <div class="panel">
   <img id="panelImage" src="" alt="">
@@ -238,10 +159,11 @@ footer{
 </div>
 <script>
 const sections=[
- ["ÉCLAIRAGE","Philips Hue : gestion des lumières, couleurs, intensité et ambiances de la maison."],
- ["TÉLÉVISION","Samsung Neo QLED : préparation des commandes TV et des sources compatibles."],
- ["CINÉMA","Onkyo : préparation du contrôle du volume, des entrées et du système home cinéma."],
- ["FREEBOX & RÉSEAU","Freebox Pop : espace dédié au multimédia et aux fonctions réseau compatibles."],
+ ["ÉCLAIRAGE","Philips Hue : lumières, couleurs, intensité et ambiances de la maison."],
+ ["TV SALON","Téléviseur Samsung du salon : espace de commande indépendant."],
+ ["TV VÉRANDA","Téléviseur Samsung de la véranda : espace de commande indépendant."],
+ ["CINÉMA","Onkyo : volume, entrées et système home cinéma 5.1.2."],
+ ["FREEBOX & RÉSEAU","Freebox Pop : espace multimédia et réseau."],
  ["CAMÉRA","Espace dédié à la visualisation et à la gestion des caméras compatibles."],
  ["MAISON & MÉTÉO","Informations extérieures et météo de la maison."]
 ];
@@ -261,11 +183,8 @@ function closeOutside(event){
 function updateDate(){
  document.getElementById("date").textContent=
  new Date().toLocaleString("fr-FR",{
- weekday:"long",
- day:"numeric",
- month:"long",
- hour:"2-digit",
- minute:"2-digit"
+ weekday:"long",day:"numeric",month:"long",
+ hour:"2-digit",minute:"2-digit"
  });
 }
 updateDate();

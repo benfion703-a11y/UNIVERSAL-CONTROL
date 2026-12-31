@@ -85,7 +85,7 @@ footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
 <div class="water-transition" id="waterTransition"></div>
 <header>
  <div class="hero-banner">
-  <img src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png" alt="Universel Control">
+  <img src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png" alt="Universal Control">
  </div>
  <div class="logo">♛ MA MAISON CONNECTÉE</div>
  <div class="date" id="date"></div>
@@ -156,41 +156,49 @@ const sections=[
  {title:"CAMÉRA",description:"Votre espace consacré à la sécurité et à la visualisation de vos caméras compatibles.",details:"Surveillance · Caméras compatibles",image:"https://www.simplifitech.ai/security_img.png"},
  {title:"MAISON & MÉTÉO",description:"Retrouvez votre espace maison, les informations extérieures et la météo.",details:"Maison · Extérieur · Météo",image:"https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg"}
 ];
-let opening=false;
 let allLights=[];
 let currentRoom="";
+let transitionTimer=null;
 function openPanel(index,event){
- if(opening)return;
- opening=true;
  const section=sections[index];
+ if(!section)return;
+ const screen=document.getElementById("categoryScreen");
  const wave=document.getElementById("waterTransition");
- let x=window.innerWidth/2,y=window.innerHeight/2;
- if(event && Number.isFinite(event.clientX)){x=event.clientX;y=event.clientY}
+ clearTimeout(transitionTimer);
+ let x=window.innerWidth/2;
+ let y=window.innerHeight/2;
+ if(event && Number.isFinite(event.clientX)){
+  x=event.clientX;
+  y=event.clientY;
+ }
  wave.style.setProperty("--wave-x",x+"px");
  wave.style.setProperty("--wave-y",y+"px");
  wave.classList.remove("play");
  void wave.offsetWidth;
  wave.classList.add("play");
+ currentRoom="";
  document.getElementById("panelTitle").textContent=section.title;
  document.getElementById("panelDescription").textContent=section.description;
  document.getElementById("panelDetails").textContent=section.details;
  document.getElementById("categoryBackground").style.backgroundImage="url('"+section.image+"')";
- const area=document.getElementById("commandArea");
  if(index===0){
   renderRooms();
  }else{
-  area.innerHTML='<h2>ESPACE DE COMMANDE</h2><p>'+section.details+'</p><div class="status">ESPACE À CONFIGURER</div>';
+  document.getElementById("commandArea").innerHTML=
+   '<h2>ESPACE DE COMMANDE</h2><p>'+section.details+'</p><div class="status">ESPACE À CONFIGURER</div>';
  }
- setTimeout(()=>{
-  document.getElementById("categoryScreen").classList.add("open");
-  document.body.style.overflow="hidden";
- },450);
- setTimeout(()=>{wave.classList.remove("play");opening=false},1400);
+ screen.classList.add("open");
+ document.body.style.overflow="hidden";
+ transitionTimer=setTimeout(()=>{
+  wave.classList.remove("play");
+ },1400);
 }
 function closePanel(){
+ clearTimeout(transitionTimer);
+ document.getElementById("waterTransition").classList.remove("play");
  document.getElementById("categoryScreen").classList.remove("open");
  document.body.style.overflow="";
- opening=false;
+ currentRoom="";
 }
 function renderRooms(){
  const area=document.getElementById("commandArea");
@@ -217,10 +225,16 @@ async function loadLights(){
   const response=await fetch("/api/lights");
   if(!response.ok)throw new Error("Serveur Hue indisponible ("+response.status+")");
   allLights=await response.json();
-  if(status)status.textContent="Philips Hue connecté · "+allLights.length+" lumière(s) détectée(s)";
-  if(currentRoom)renderRoomLights(currentRoom);
+  if(status){
+   status.textContent="Philips Hue connecté · "+allLights.length+" lumière(s) détectée(s)";
+  }
+  if(currentRoom){
+   renderRoomLights(currentRoom);
+  }
  }catch(error){
-  if(status)status.textContent="Impossible de charger les lumières. Vérifiez que le serveur PC est démarré.";
+  if(status){
+   status.textContent="Impossible de charger les lumières. Vérifiez que le serveur PC est démarré.";
+  }
  }
 }
 function getRoomLights(room){
@@ -293,7 +307,13 @@ function renderRoomLights(room){
  area.innerHTML=html;
 }
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
 }
 async function sendLightCommand(id,data){
  try{
@@ -317,7 +337,9 @@ function updateDate(){
   weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"
  });
 }
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closePanel()});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closePanel();
+});
 updateDate();
 setInterval(updateDate,60000);
 </script>

@@ -31,7 +31,6 @@ h2{color:#d8b66d;font-size:15px;letter-spacing:3px;margin:30px 0 20px}
 .banner strong{color:#d8b66d;letter-spacing:3px}
 .banner p{color:#aaa;font-size:12px}
 footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
-/* VAGUE D'EAU */
 .water-transition{position:fixed;inset:0;z-index:200;pointer-events:none;opacity:0;--wave-x:50vw;--wave-y:50vh;clip-path:circle(0 at var(--wave-x) var(--wave-y));background:radial-gradient(circle at var(--wave-x) var(--wave-y),rgba(220,255,255,.65),rgba(0,238,255,.34) 12%,rgba(0,100,255,.22) 35%,rgba(80,0,180,.25) 62%,rgba(0,0,0,.92));backdrop-filter:blur(8px) saturate(1.5)}
 .water-transition.play{animation:waterFlood 1.35s cubic-bezier(.15,.7,.2,1) forwards}
 .water-transition:before,.water-transition:after{content:"";position:absolute;left:var(--wave-x);top:var(--wave-y);width:30vmin;height:30vmin;border:3px solid rgba(120,250,255,.95);border-radius:50%;transform:translate(-50%,-50%) scale(.1);box-shadow:0 0 18px #00eaff,0 0 45px rgba(0,220,255,.8);opacity:0}
@@ -39,7 +38,6 @@ footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
 .water-transition.play:after{border-width:2px;width:55vmin;height:55vmin;border-color:rgba(180,100,255,.8);animation:waterRing 1.3s .12s ease-out forwards}
 @keyframes waterFlood{0%{opacity:0;clip-path:circle(0 at var(--wave-x) var(--wave-y))}12%,75%{opacity:1}100%{opacity:0;clip-path:circle(150vmax at var(--wave-x) var(--wave-y))}}
 @keyframes waterRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(5.5)}}
-/* ÉCRAN IMMERSIF */
 .category-screen{display:none;position:fixed;inset:0;z-index:100;overflow-y:auto;background:#080808}
 .category-screen.open{display:block;animation:waterReveal .8s ease both}
 @keyframes waterReveal{from{opacity:0;filter:blur(15px);transform:scale(1.025)}to{opacity:1;filter:blur(0);transform:scale(1)}}
@@ -58,13 +56,11 @@ footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
 .command-area h2{margin:0 0 15px;color:#f0d18a;font-size:14px;letter-spacing:2px}
 .command-area p{color:#bbb;font-size:13px;line-height:1.6}
 .status{display:inline-block;margin-top:16px;padding:9px 12px;border:1px solid #79643c;border-radius:7px;color:#d8b66d;font-size:10px;letter-spacing:1px}
-/* PIÈCES */
 .room-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
 .room-card{width:100%;padding:22px;text-align:left;border:1px solid #d8b66d;border-radius:13px;background:linear-gradient(120deg,rgba(40,32,18,.95),rgba(5,5,5,.95));color:#f5d58c;cursor:pointer;box-shadow:0 0 15px rgba(0,217,255,.13)}
 .room-card strong{display:block;font-size:17px;letter-spacing:2px}
 .room-card span{display:block;margin-top:8px;color:#bbb;font-size:12px}
 .room-card em{display:block;margin-top:13px;color:#00d9ff;font-size:10px;font-style:normal;letter-spacing:2px}
-/* COMMANDES HUE */
 .hue-list{display:grid;gap:14px;margin-top:18px}
 .hue-card{padding:16px;border:1px solid #79643c;border-radius:12px;background:rgba(0,0,0,.78)}
 .hue-card h3{margin:0 0 12px;color:#f0d18a;font-size:14px;letter-spacing:1px}
@@ -84,77 +80,39 @@ footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
 <body>
 <div class="water-transition" id="waterTransition"></div>
 <header>
- <div class="hero-banner">
-  <img src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png" alt="Universal Control">
- </div>
+ <div class="hero-banner"><img src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png" alt="Universal Control"></div>
  <div class="logo">♛ MA MAISON CONNECTÉE</div>
  <div class="date" id="date"></div>
 </header>
 <h2>MON UNIVERS</h2>
 <div class="grid">
- <div class="card" onclick="openPanel(0,event)">
-  <img src="https://smartstepautomation.com/images/smart_rgb_strip.webp" alt="Éclairage connecté">
-  <div class="info"><strong>ÉCLAIRAGE</strong><small>Philips Hue · Ambiances lumineuses</small><span>EXPLORER →</span></div>
- </div>
- <div class="card" onclick="openPanel(1,event)">
-  <img src="https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840" alt="Télévision du salon">
-  <div class="info"><strong>TV SALON</strong><small>Samsung Neo QLED · Salon</small><span>EXPLORER →</span></div>
- </div>
- <div class="card" onclick="openPanel(2,event)">
-  <img src="https://www.passion-store.fr/media/cache/default/media/image/504d8f42-amenagement-veranda-salle-de-jeu.jpg.webp" alt="Télévision de la véranda" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900'">
-  <div class="info"><strong>TV VÉRANDA</strong><small>Samsung · Véranda</small><span>EXPLORER →</span></div>
- </div>
- <div class="card" onclick="openPanel(3,event)">
-  <img src="https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png" alt="Cinéma maison">
-  <div class="info"><strong>CINÉMA</strong><small>Onkyo · Home cinéma 5.1.2</small><span>EXPLORER →</span></div>
- </div>
- <div class="card" onclick="openPanel(4,event)">
-  <img src="https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg" alt="Réseau et équipements">
-  <div class="info"><strong>FREEBOX & RÉSEAU</strong><small>Freebox Pop · Connexion</small><span>EXPLORER →</span></div>
- </div>
- <div class="card" onclick="openPanel(5,event)">
-  <img src="https://www.simplifitech.ai/security_img.png" alt="Caméra de surveillance" onerror="this.onerror=null;this.src='https://srikrishnatechnologies.com/images/cctv.png'">
-  <div class="info"><strong>CAMÉRA</strong><small>Surveillance · Sécurité</small><span>EXPLORER →</span></div>
- </div>
- <div class="card" onclick="openPanel(6,event)">
-  <img src="https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg" alt="Maison contemporaine">
-  <div class="info"><strong>MAISON & MÉTÉO</strong><small>Extérieur · Informations</small><span>EXPLORER →</span></div>
- </div>
+ <div class="card" onclick="openPanel(0,event)"><img src="https://smartstepautomation.com/images/smart_rgb_strip.webp" alt="Éclairage connecté"><div class="info"><strong>ÉCLAIRAGE</strong><small>Philips Hue · Ambiances lumineuses</small><span>EXPLORER →</span></div></div>
+ <div class="card" onclick="openPanel(1,event)"><img src="https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840" alt="Télévision du salon"><div class="info"><strong>TV SALON</strong><small>Samsung Neo QLED · Salon</small><span>EXPLORER →</span></div></div>
+ <div class="card" onclick="openPanel(2,event)"><img src="https://www.passion-store.fr/media/cache/default/media/image/504d8f42-amenagement-veranda-salle-de-jeu.jpg.webp" alt="Télévision de la véranda" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900'"><div class="info"><strong>TV VÉRANDA</strong><small>Samsung · Véranda</small><span>EXPLORER →</span></div></div>
+ <div class="card" onclick="openPanel(3,event)"><img src="https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png" alt="Cinéma maison"><div class="info"><strong>CINÉMA</strong><small>Onkyo · Home cinéma 5.1.2</small><span>EXPLORER →</span></div></div>
+ <div class="card" onclick="openPanel(4,event)"><img src="https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg" alt="Réseau et équipements"><div class="info"><strong>FREEBOX & RÉSEAU</strong><small>Freebox Pop · Connexion</small><span>EXPLORER →</span></div></div>
+ <div class="card" onclick="openPanel(5,event)"><img src="https://www.simplifitech.ai/security_img.png" alt="Caméra de surveillance" onerror="this.onerror=null;this.src='https://srikrishnatechnologies.com/images/cctv.png'"><div class="info"><strong>CAMÉRA</strong><small>Surveillance · Sécurité</small><span>EXPLORER →</span></div></div>
+ <div class="card" onclick="openPanel(6,event)"><img src="https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg" alt="Maison contemporaine"><div class="info"><strong>MAISON & MÉTÉO</strong><small>Extérieur · Informations</small><span>EXPLORER →</span></div></div>
 </div>
-<div class="banner">
- <strong>♛ UNIVERSAL CONTROL ♛</strong>
- <p>Votre maison. Votre univers. Un seul contrôle.</p>
-</div>
+<div class="banner"><strong>♛ UNIVERSAL CONTROL ♛</strong><p>Votre maison. Votre univers. Un seul contrôle.</p></div>
 <footer>UNIVERSAL CONTROL · HOME AUTOMATION</footer>
 <div class="category-screen" id="categoryScreen">
  <div class="category-background" id="categoryBackground"></div>
  <div class="category-content">
-  <div class="topbar">
-   <button class="back-button" onclick="closePanel()">← RETOUR</button>
-   <div class="category-logo">♛ UNIVERSAL CONTROL</div>
-  </div>
-  <div class="category-heading">
-   <div class="small-title">VOTRE MAISON CONNECTÉE</div>
-   <h1 id="panelTitle"></h1>
-   <div class="category-divider"></div>
-   <p id="panelDescription"></p>
-  </div>
-  <div class="command-area" id="commandArea">
-   <h2>ESPACE DE COMMANDE</h2>
-   <p id="panelDetails"></p>
-   <div class="status">ESPACE À CONFIGURER</div>
-  </div>
+  <div class="topbar"><button class="back-button" onclick="closePanel()">← RETOUR</button><div class="category-logo">♛ UNIVERSAL CONTROL</div></div>
+  <div class="category-heading"><div class="small-title">VOTRE MAISON CONNECTÉE</div><h1 id="panelTitle"></h1><div class="category-divider"></div><p id="panelDescription"></p></div>
+  <div class="command-area" id="commandArea"><h2>ESPACE DE COMMANDE</h2><p id="panelDetails"></p><div class="status">ESPACE À CONFIGURER</div></div>
  </div>
 </div>
 <script>
 const sections=[
- {title:"ÉCLAIRAGE",description:"Choisissez une pièce pour retrouver et piloter ses lumières Philips Hue.",details:"Salon · Cuisine · Véranda",image:"https://smartstepautomation.com/images/smart_rgb_strip.webp"},
- {title:"TV SALON",description:"Bienvenue dans votre espace télévision du salon. Votre Samsung Neo QLED au cœur de votre maison.",details:"Samsung Neo QLED · Télévision du salon",image:"https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840"},
- {title:"TV VÉRANDA",description:"Votre espace télévision dédié à la véranda, dans une ambiance lumineuse et moderne.",details:"Samsung · Télévision de la véranda",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200"},
- {title:"CINÉMA",description:"Plongez dans votre salle de cinéma privée et retrouvez l'univers de votre installation home cinéma.",details:"Onkyo TX-NR575E · Home cinéma 5.1.2",image:"https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png"},
- {title:"FREEBOX & RÉSEAU",description:"Votre espace multimédia et réseau. Retrouvez vos équipements connectés au même endroit.",details:"Freebox Pop · Réseau domestique",image:"https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg"},
- {title:"CAMÉRA",description:"Votre espace consacré à la sécurité et à la visualisation de vos caméras compatibles.",details:"Surveillance · Caméras compatibles",image:"https://www.simplifitech.ai/security_img.png"},
- {title:"MAISON & MÉTÉO",description:"Retrouvez votre espace maison, les informations extérieures et la météo.",details:"Maison · Extérieur · Météo",image:"https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg"}
+{title:"ÉCLAIRAGE",description:"Choisissez une pièce pour retrouver et piloter ses lumières Philips Hue.",details:"Salon · Cuisine · Véranda",image:"https://smartstepautomation.com/images/smart_rgb_strip.webp"},
+{title:"TV SALON",description:"Bienvenue dans votre espace télévision du salon. Votre Samsung Neo QLED au cœur de votre maison.",details:"Samsung Neo QLED · Télévision du salon",image:"https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840"},
+{title:"TV VÉRANDA",description:"Votre espace télévision dédié à la véranda, dans une ambiance lumineuse et moderne.",details:"Samsung · Télévision de la véranda",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200"},
+{title:"CINÉMA",description:"Plongez dans votre salle de cinéma privée et retrouvez l'univers de votre installation home cinéma.",details:"Onkyo TX-NR575E · Home cinéma 5.1.2",image:"https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png"},
+{title:"FREEBOX & RÉSEAU",description:"Votre espace multimédia et réseau. Retrouvez vos équipements connectés au même endroit.",details:"Freebox Pop · Réseau domestique",image:"https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg"},
+{title:"CAMÉRA",description:"Votre espace consacré à la sécurité et à la visualisation de vos caméras compatibles.",details:"Surveillance · Caméras compatibles",image:"https://www.simplifitech.ai/security_img.png"},
+{title:"MAISON & MÉTÉO",description:"Retrouvez votre espace maison, les informations extérieures et la météo.",details:"Maison · Extérieur · Météo",image:"https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg"}
 ];
 let allLights=[];
 let currentRoom="";
@@ -163,14 +121,14 @@ function resetTransition(){
  const wave=document.getElementById("waterTransition");
  clearTimeout(transitionTimer);
  wave.classList.remove("play");
- void wave.offsetWidth;
 }
 function openPanel(index,event){
  const section=sections[index];
  if(!section)return;
  const screen=document.getElementById("categoryScreen");
  const wave=document.getElementById("waterTransition");
- resetTransition();
+ clearTimeout(transitionTimer);
+ wave.classList.remove("play");
  let x=window.innerWidth/2;
  let y=window.innerHeight/2;
  if(event && Number.isFinite(event.clientX)){
@@ -179,7 +137,6 @@ function openPanel(index,event){
  }
  wave.style.setProperty("--wave-x",x+"px");
  wave.style.setProperty("--wave-y",y+"px");
- wave.classList.add("play");
  currentRoom="";
  document.getElementById("panelTitle").textContent=section.title;
  document.getElementById("panelDescription").textContent=section.description;
@@ -189,45 +146,35 @@ function openPanel(index,event){
   renderRooms();
  }else{
   document.getElementById("commandArea").innerHTML=
-   '<h2>ESPACE DE COMMANDE</h2><p>'+
-   section.details+
-   '</p><div class="status">ESPACE À CONFIGURER</div>';
+   '<h2>ESPACE DE COMMANDE</h2><p>'+section.details+'</p><div class="status">ESPACE À CONFIGURER</div>';
  }
  screen.classList.add("open");
  screen.scrollTop=0;
  document.body.style.overflow="hidden";
+ void wave.offsetWidth;
+ wave.classList.add("play");
  transitionTimer=setTimeout(()=>{
   wave.classList.remove("play");
  },1400);
 }
 function closePanel(){
  clearTimeout(transitionTimer);
- const screen=document.getElementById("categoryScreen");
- const wave=document.getElementById("waterTransition");
- screen.classList.remove("open");
- wave.classList.remove("play");
- void screen.offsetWidth;
- void wave.offsetWidth;
+ document.getElementById("categoryScreen").classList.remove("open");
+ document.getElementById("waterTransition").classList.remove("play");
  document.body.style.overflow="";
  currentRoom="";
 }
 function renderRooms(){
  const area=document.getElementById("commandArea");
  area.innerHTML=`
-  <h2>CHOISIR UNE PIÈCE</h2>
-  <p class="muted">Sélectionnez une pièce pour accéder à ses lumières.</p>
-  <div class="room-grid">
-   <button class="room-card" onclick="openRoom('salon')">
-    <strong>♛ SALON</strong><span>Deux lumières Ange · Colone · Spot</span><em>OUVRIR LA PIÈCE →</em>
-   </button>
-   <button class="room-card" onclick="openRoom('cuisine')">
-    <strong>♛ CUISINE</strong><span>Éclairage de la cuisine</span><em>OUVRIR LA PIÈCE →</em>
-   </button>
-   <button class="room-card" onclick="openRoom('veranda')">
-    <strong>♛ VÉRANDA</strong><span>Lampe Nuage</span><em>OUVRIR LA PIÈCE →</em>
-   </button>
-  </div>
-  <div class="hue-message" id="hueStatus">Connexion au serveur Philips Hue…</div>`;
+ <h2>CHOISIR UNE PIÈCE</h2>
+ <p class="muted">Sélectionnez une pièce pour accéder à ses lumières.</p>
+ <div class="room-grid">
+ <button class="room-card" onclick="openRoom('salon')"><strong>♛ SALON</strong><span>Deux lumières Ange · Colone · Spot</span><em>OUVRIR LA PIÈCE →</em></button>
+ <button class="room-card" onclick="openRoom('cuisine')"><strong>♛ CUISINE</strong><span>Éclairage de la cuisine</span><em>OUVRIR LA PIÈCE →</em></button>
+ <button class="room-card" onclick="openRoom('veranda')"><strong>♛ VÉRANDA</strong><span>Lampe Nuage</span><em>OUVRIR LA PIÈCE →</em></button>
+ </div>
+ <div class="hue-message" id="hueStatus">Connexion au serveur Philips Hue…</div>`;
  loadLights();
 }
 async function loadLights(){
@@ -236,16 +183,10 @@ async function loadLights(){
   const response=await fetch("/api/lights");
   if(!response.ok)throw new Error("Serveur Hue indisponible ("+response.status+")");
   allLights=await response.json();
-  if(status){
-   status.textContent="Philips Hue connecté · "+allLights.length+" lumière(s) détectée(s)";
-  }
-  if(currentRoom){
-   renderRoomLights(currentRoom);
-  }
+  if(status)status.textContent="Philips Hue connecté · "+allLights.length+" lumière(s) détectée(s)";
+  if(currentRoom)renderRoomLights(currentRoom);
  }catch(error){
-  if(status){
-   status.textContent="Impossible de charger les lumières. Vérifiez que le serveur PC est démarré.";
-  }
+  if(status)status.textContent="Impossible de charger les lumières. Vérifiez que le serveur PC est démarré.";
  }
 }
 function getRoomLights(room){
@@ -291,40 +232,32 @@ function renderRoomLights(room){
    const unavailable=light.reachable===false;
    const brightness=Math.max(1,Math.min(100,Math.round((light.brightness||1)*100/254)));
    html+=`
-    <div class="hue-card">
-     <h3>${escapeHTML(label)}</h3>
-     <div class="hue-line">
-      <span class="muted">${unavailable?"Hors ligne":(light.on?"Allumée":"Éteinte")}</span>
-      <button class="hue-button" ${unavailable?"disabled":""} onclick="toggleLight(${Number(light.id)},${!light.on})">${light.on?"ÉTEINDRE":"ALLUMER"}</button>
-     </div>
-     <p class="muted">Luminosité : <span id="brightnessText${Number(light.id)}">${brightness}%</span></p>
-     <input type="range" min="1" max="100" value="${brightness}" ${unavailable?"disabled":""}
-      oninput="document.getElementById('brightnessText${Number(light.id)}').textContent=this.value+'%'"
-      onchange="changeBrightness(${Number(light.id)},this.value)">
-     <div class="muted">Couleurs</div>
-     <div class="hue-colors">
-      <button class="hue-color" title="Blanc chaud" style="background:#ffd28a" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},8000,120)"></button>
-      <button class="hue-color" title="Rouge" style="background:#ff3030" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},0,254)"></button>
-      <button class="hue-color" title="Bleu" style="background:#236bff" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},43000,254)"></button>
-      <button class="hue-color" title="Vert" style="background:#26d66b" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},25000,254)"></button>
-      <button class="hue-color" title="Violet" style="background:#a34cff" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},50000,254)"></button>
-      <button class="hue-color" title="Rose" style="background:#ff65bd" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},57000,254)"></button>
-     </div>
-     ${unavailable?'<div class="hue-message">Cette lumière est actuellement inaccessible.</div>':''}
-    </div>`;
+   <div class="hue-card">
+    <h3>${escapeHTML(label)}</h3>
+    <div class="hue-line">
+     <span class="muted">${unavailable?"Hors ligne":(light.on?"Allumée":"Éteinte")}</span>
+     <button class="hue-button" ${unavailable?"disabled":""} onclick="toggleLight(${Number(light.id)},${!light.on})">${light.on?"ÉTEINDRE":"ALLUMER"}</button>
+    </div>
+    <p class="muted">Luminosité : <span id="brightnessText${Number(light.id)}">${brightness}%</span></p>
+    <input type="range" min="1" max="100" value="${brightness}" ${unavailable?"disabled":""} oninput="document.getElementById('brightnessText${Number(light.id)}').textContent=this.value+'%'" onchange="changeBrightness(${Number(light.id)},this.value)">
+    <div class="muted">Couleurs</div>
+    <div class="hue-colors">
+     <button class="hue-color" title="Blanc chaud" style="background:#ffd28a" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},8000,120)"></button>
+     <button class="hue-color" title="Rouge" style="background:#ff3030" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},0,254)"></button>
+     <button class="hue-color" title="Bleu" style="background:#236bff" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},43000,254)"></button>
+     <button class="hue-color" title="Vert" style="background:#26d66b" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},25000,254)"></button>
+     <button class="hue-color" title="Violet" style="background:#a34cff" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},50000,254)"></button>
+     <button class="hue-color" title="Rose" style="background:#ff65bd" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},57000,254)"></button>
+    </div>
+    ${unavailable?'<div class="hue-message">Cette lumière est actuellement inaccessible.</div>':''}
+   </div>`;
   });
   html+='</div>';
  }
  area.innerHTML=html;
 }
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- }[char]));
+ return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
 }
 async function sendLightCommand(id,data){
  try{
@@ -345,7 +278,7 @@ function changeBrightness(id,value){sendLightCommand(id,{brightness:Number(value
 function changeColor(id,hue,saturation){sendLightCommand(id,{hue,saturation})}
 function updateDate(){
  document.getElementById("date").textContent=new Date().toLocaleString("fr-FR",{
-  weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"
+ weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"
  });
 }
 document.addEventListener("keydown",event=>{

@@ -8,76 +8,259 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px;
- background:#080808;color:#f5f0e5;
+ margin:0;
+ padding:20px;
+ background:#080808;
+ color:#f5f0e5;
  font-family:Arial,sans-serif;
 }
-header{padding:20px 0 25px;border-bottom:1px solid #b99a55}
-.logo{color:#d8b66d;letter-spacing:5px;font-size:11px}
-h1{font-size:27px;letter-spacing:2px;margin:13px 0}
-.date{color:#aaa;font-size:13px}
-h2{color:#d8b66d;font-size:15px;letter-spacing:3px;margin:30px 0 16px}
+header{
+ padding:0 0 25px;
+ border-bottom:1px solid #b99a55;
+}
+.logo{
+ color:#d8b66d;
+ letter-spacing:5px;
+ font-size:11px;
+ margin:15px 0;
+}
+.date{
+ color:#aaa;
+ font-size:13px;
+}
+/* BANNIÈRE POSTIMAGES */
+.hero-banner{
+ width:100%;
+ height:230px;
+ overflow:hidden;
+ border-radius:17px;
+ border:1px solid #d8b66d;
+ box-shadow:0 0 18px rgba(216,182,109,.3);
+}
+.hero-banner img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+ display:block;
+}
+h2{
+ color:#d8b66d;
+ font-size:15px;
+ letter-spacing:3px;
+ margin:30px 0 20px;
+}
+/* GRILLE */
 .grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
+ gap:17px;
 }
+/* CADRES NÉON */
 .card{
- position:relative;height:190px;overflow:hidden;
- border:1px solid #a48a50;border-radius:15px;
- background:#222;cursor:pointer;
+ position:relative;
+ height:190px;
+ overflow:hidden;
+ border:2px solid transparent;
+ border-radius:15px;
+ background:#222;
+ cursor:pointer;
+ isolation:isolate;
+ box-shadow:
+ 0 0 5px #00d9ff,
+ 0 0 12px rgba(0,217,255,.55),
+ 0 0 22px rgba(160,0,255,.35);
+ animation:neonPulse 4s ease-in-out infinite;
+ transition:transform .3s,box-shadow .3s;
+}
+.card::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:3;
+ border-radius:13px;
+ border:2px solid transparent;
+ background:
+ linear-gradient(135deg,#00eaff,#a100ff,#ff32c8,#00eaff)
+ border-box;
+ -webkit-mask:
+ linear-gradient(#fff 0 0) padding-box,
+ linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask-composite:exclude;
+ pointer-events:none;
+ animation:neonColors 6s linear infinite;
+}
+@keyframes neonPulse{
+ 0%,100%{
+  box-shadow:
+   0 0 5px #00d9ff,
+   0 0 12px rgba(0,217,255,.5),
+   0 0 22px rgba(160,0,255,.3);
+ }
+ 50%{
+  box-shadow:
+   0 0 9px #ff32c8,
+   0 0 20px rgba(255,50,200,.65),
+   0 0 32px rgba(100,0,255,.5);
+ }
+}
+@keyframes neonColors{
+ 0%{filter:hue-rotate(0deg)}
+ 100%{filter:hue-rotate(360deg)}
+}
+.card:active{
+ transform:scale(.97);
+ box-shadow:
+ 0 0 15px #00eaff,
+ 0 0 30px #a100ff,
+ 0 0 45px #ff32c8;
 }
 .card img{
- width:100%;height:100%;
- object-fit:cover;display:block;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
  transition:transform .4s;
 }
-.card:active img{transform:scale(1.05)}
+.card:active img{
+ transform:scale(1.05);
+}
 .card:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(to bottom,transparent 15%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.92) 100%);
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:1;
+ background:linear-gradient(
+  to bottom,
+  transparent 15%,
+  rgba(0,0,0,.15) 40%,
+  rgba(0,0,0,.92) 100%
+ );
+ pointer-events:none;
 }
-.info{position:absolute;z-index:2;bottom:14px;left:13px;right:10px}
-.info strong{display:block;color:#f0d18a;font-size:14px;letter-spacing:1.5px}
-.info small{display:block;color:#eee;font-size:11px;margin-top:7px}
-.info span{display:block;color:#d8b66d;font-size:9px;margin-top:8px;letter-spacing:1px}
+.info{
+ position:absolute;
+ z-index:2;
+ bottom:14px;
+ left:13px;
+ right:10px;
+}
+.info strong{
+ display:block;
+ color:#f0d18a;
+ font-size:14px;
+ letter-spacing:1.5px;
+}
+.info small{
+ display:block;
+ color:#eee;
+ font-size:11px;
+ margin-top:7px;
+}
+.info span{
+ display:block;
+ color:#d8b66d;
+ font-size:9px;
+ margin-top:8px;
+ letter-spacing:1px;
+}
+/* BANNIÈRE INFÉRIEURE */
 .banner{
- margin-top:23px;padding:25px 12px;text-align:center;
- border:1px solid #79643c;border-radius:15px;
+ margin-top:28px;
+ padding:25px 12px;
+ text-align:center;
+ border:1px solid #79643c;
+ border-radius:15px;
  background:linear-gradient(135deg,#252016,#101010);
+ box-shadow:0 0 18px rgba(216,182,109,.15);
 }
-.banner strong{color:#d8b66d;letter-spacing:3px}
-.banner p{color:#aaa;font-size:12px}
-footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
+.banner strong{
+ color:#d8b66d;
+ letter-spacing:3px;
+}
+.banner p{
+ color:#aaa;
+ font-size:12px;
+}
+footer{
+ text-align:center;
+ color:#777;
+ font-size:10px;
+ margin:30px 0;
+}
+/* FENÊTRE DE COMMANDE */
 .modal{
- display:none;position:fixed;inset:0;z-index:10;
- background:rgba(0,0,0,.88);padding:22px;
- align-items:center;justify-content:center;
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:rgba(0,0,0,.9);
+ padding:22px;
+ align-items:center;
+ justify-content:center;
 }
-.modal.open{display:flex}
+.modal.open{
+ display:flex;
+}
 .panel{
- width:100%;max-width:450px;background:#171717;
- border:1px solid #b99a55;border-radius:16px;overflow:hidden;
+ width:100%;
+ max-width:450px;
+ background:#171717;
+ border:1px solid #b99a55;
+ border-radius:16px;
+ overflow:hidden;
+ box-shadow:
+ 0 0 15px #00d9ff,
+ 0 0 30px rgba(160,0,255,.5);
 }
-.panel img{width:100%;height:210px;object-fit:cover}
-.panel-content{padding:20px}
-.panel h3{color:#e4c47d;letter-spacing:2px;margin-top:0}
-.panel p{color:#bbb;font-size:14px;line-height:1.6}
+.panel img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+}
+.panel-content{
+ padding:20px;
+}
+.panel h3{
+ color:#e4c47d;
+ letter-spacing:2px;
+ margin-top:0;
+}
+.panel p{
+ color:#bbb;
+ font-size:14px;
+ line-height:1.6;
+}
 .panel button{
- width:100%;padding:14px;margin-top:10px;
- border:1px solid #b99a55;border-radius:9px;
- background:#282216;color:#f2d38a;font-size:13px;
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border:1px solid #b99a55;
+ border-radius:9px;
+ background:#282216;
+ color:#f2d38a;
+ font-size:13px;
+ cursor:pointer;
 }
 @media(max-width:360px){
  body{padding:12px}
  .card{height:165px}
+ .hero-banner{height:180px}
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.card::before{animation:none}
 }
 </style>
 </head>
 <body>
 <header>
+ <div class="hero-banner">
+  <img
+   src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png"
+   alt="DeLorean devant le cinéma UNIVERSAL CONTROL avec hoverboard">
+ </div>
  <div class="logo">♛ MA MAISON CONNECTÉE</div>
- <h1>UNIVERSAL CONTROL</h1>
  <div class="date" id="date"></div>
 </header>
 <h2>MON UNIVERS</h2>
@@ -99,7 +282,10 @@ footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
   </div>
  </div>
  <div class="card" onclick="openPanel(2)">
-  <img src="https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840" alt="Télévision de la véranda">
+  <img
+   src="https://www.passion-store.fr/media/cache/default/media/image/504d8f42-amenagement-veranda-salle-de-jeu.jpg.webp"
+   alt="Télévision de la véranda"
+   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900'">
   <div class="info">
    <strong>TV VÉRANDA</strong>
    <small>Samsung · Véranda</small>
@@ -123,9 +309,10 @@ footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
   </div>
  </div>
  <div class="card" onclick="openPanel(5)">
-  <img src="https://www.simplifitech.ai/security_img.png"
-       alt="Caméra de surveillance"
-       onerror="this.onerror=null;this.src='https://srikrishnatechnologies.com/images/cctv.png'">
+  <img
+   src="https://www.simplifitech.ai/security_img.png"
+   alt="Caméra de surveillance"
+   onerror="this.onerror=null;this.src='https://srikrishnatechnologies.com/images/cctv.png'">
   <div class="info">
    <strong>CAMÉRA</strong>
    <small>Surveillance · Sécurité</small>
@@ -145,7 +332,9 @@ footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
  <strong>♛ UNIVERSAL CONTROL ♛</strong>
  <p>Votre maison. Votre univers. Un seul contrôle.</p>
 </div>
-<footer>UNIVERSAL CONTROL · HOME AUTOMATION</footer>
+<footer>
+ UNIVERSAL CONTROL · HOME AUTOMATION
+</footer>
 <div class="modal" id="modal" onclick="closeOutside(event)">
  <div class="panel">
   <img id="panelImage" src="" alt="">
@@ -183,8 +372,11 @@ function closeOutside(event){
 function updateDate(){
  document.getElementById("date").textContent=
  new Date().toLocaleString("fr-FR",{
- weekday:"long",day:"numeric",month:"long",
- hour:"2-digit",minute:"2-digit"
+  weekday:"long",
+  day:"numeric",
+  month:"long",
+  hour:"2-digit",
+  minute:"2-digit"
  });
 }
 updateDate();

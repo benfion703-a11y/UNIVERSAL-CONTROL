@@ -5,40 +5,158 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>UNIVERSAL CONTROL</title>
+
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
+ padding:20px;
  background:#080808;
  color:#f5f0e5;
  font-family:Arial,sans-serif;
- padding:22px;
 }
 header{
+ padding:20px 0 25px;
  border-bottom:1px solid #b99a55;
- padding:18px 0 25px;
 }
-.logo{color:#d8b66d;letter-spacing:5px;font-size:12px}
-h1{font-size:29px;letter-spacing:2px;margin:12px 0}
+.logo{
+ color:#d8b66d;
+ letter-spacing:5px;
+ font-size:11px;
+}
+h1{
+ font-size:27px;
+ letter-spacing:2px;
+ margin:13px 0;
+}
 .date{color:#aaa;font-size:13px}
-h2{font-size:17px;color:#d8b66d;margin:30px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.card{
- background:linear-gradient(145deg,#202020,#101010);
- border:1px solid #38332a;
- border-radius:15px;
- padding:20px 12px;
- min-height:125px;
- text-align:center;
+h2{
+ color:#d8b66d;
+ font-size:15px;
+ letter-spacing:3px;
+ margin:30px 0 16px;
 }
-.card .emoji{font-size:29px}
-.card strong{display:block;margin-top:12px;font-size:14px}
-.card small{display:block;color:#999;margin-top:7px}
-.status{color:#d8b66d;font-size:12px}
-footer{text-align:center;color:#777;font-size:11px;margin:35px 0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.card{
+ position:relative;
+ height:190px;
+ overflow:hidden;
+ border:1px solid #a48a50;
+ border-radius:15px;
+ background:#222;
+ cursor:pointer;
+}
+.card img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:transform .4s;
+}
+.card:active img{transform:scale(1.05)}
+.card:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(
+ to bottom,
+ transparent 15%,
+ rgba(0,0,0,.15) 40%,
+ rgba(0,0,0,.92) 100%
+ );
+}
+.info{
+ position:absolute;
+ z-index:2;
+ bottom:14px;
+ left:13px;
+ right:10px;
+}
+.info strong{
+ display:block;
+ color:#f0d18a;
+ font-size:15px;
+ letter-spacing:2px;
+}
+.info small{
+ display:block;
+ color:#eee;
+ font-size:11px;
+ margin-top:7px;
+}
+.info span{
+ display:block;
+ color:#d8b66d;
+ font-size:9px;
+ margin-top:8px;
+ letter-spacing:1px;
+}
+.banner{
+ margin-top:23px;
+ padding:25px 12px;
+ text-align:center;
+ border:1px solid #79643c;
+ border-radius:15px;
+ background:linear-gradient(135deg,#252016,#101010);
+}
+.banner strong{color:#d8b66d;letter-spacing:3px}
+.banner p{color:#aaa;font-size:12px}
+footer{
+ text-align:center;
+ color:#777;
+ font-size:10px;
+ margin:30px 0;
+}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:rgba(0,0,0,.88);
+ padding:22px;
+ align-items:center;
+ justify-content:center;
+}
+.modal.open{display:flex}
+.panel{
+ width:100%;
+ max-width:450px;
+ background:#171717;
+ border:1px solid #b99a55;
+ border-radius:16px;
+ overflow:hidden;
+}
+.panel img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+}
+.panel-content{padding:20px}
+.panel h3{
+ color:#e4c47d;
+ letter-spacing:2px;
+ margin-top:0;
+}
+.panel p{color:#bbb;font-size:14px;line-height:1.6}
+.panel button{
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border:1px solid #b99a55;
+ border-radius:9px;
+ background:#282216;
+ color:#f2d38a;
+ font-size:13px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">♛ MA MAISON CONNECTÉE</div>
  <h1>UNIVERSAL CONTROL</h1>
@@ -46,25 +164,109 @@ footer{text-align:center;color:#777;font-size:11px;margin:35px 0}
 </header>
 
 <h2>MON UNIVERS</h2>
+
 <div class="grid">
- <div class="card"><div class="emoji">💡</div><strong>ÉCLAIRAGE</strong><small>Philips Hue</small><span class="status">À CONNECTER</span></div>
- <div class="card"><div class="emoji">📺</div><strong>TÉLÉVISION</strong><small>Samsung Neo QLED</small><span class="status">À CONNECTER</span></div>
- <div class="card"><div class="emoji">🎬</div><strong>CINÉMA</strong><small>Onkyo 5.1.2</small><span class="status">À CONNECTER</span></div>
- <div class="card"><div class="emoji">📡</div><strong>FREEBOX</strong><small>Freebox Pop</small><span class="status">À CONNECTER</span></div>
- <div class="card"><div class="emoji">🌡️</div><strong>CONFORT</strong><small>Température</small><span class="status">À CONFIGURER</span></div>
- <div class="card"><div class="emoji">🌤️</div><strong>MÉTÉO</strong><small>Ma maison</small><span class="status">À CONNECTER</span></div>
+
+<div class="card" onclick="openPanel(0)">
+ <img src="https://www.philips-hue.com/pt-br/products/_jcr_content/root/responsivegrid/section_component_20_468519942/responsivegrid/story_cards_componen_474207854/item_1588858995926.signifyimg.82.1280.png/1718806132818.png" alt="Éclairage connecté">
+ <div class="info">
+  <strong>ÉCLAIRAGE</strong>
+  <small>Philips Hue · Ambiances lumineuses</small>
+  <span>EXPLORER →</span>
+ </div>
 </div>
 
-<h2>TABLEAU DE BORD</h2>
-<div class="card">
- <div class="emoji">🏡</div>
- <strong>BIENVENUE CHEZ VOUS</strong>
- <small>Votre maison, un seul centre de commande.</small>
+<div class="card" onclick="openPanel(1)">
+ <img src="https://www.smartworld.it/images/2026/05/13/Samsung-QE65QN74FATXZT-Processor-Upscaling-Tecnologia_1200x675.jpg" alt="Télévision">
+ <div class="info">
+  <strong>TÉLÉVISION</strong>
+  <small>Samsung Neo QLED</small>
+  <span>EXPLORER →</span>
+ </div>
 </div>
 
-<footer>UNIVERSAL CONTROL · HOME AUTOMATION</footer>
+<div class="card" onclick="openPanel(2)">
+ <img src="https://lirp.cdn-website.com/00f3417e/dms3rep/multi/opt/Sala_cinema_privata_202604261801-1920w.jpeg" alt="Cinéma privé">
+ <div class="info">
+  <strong>CINÉMA</strong>
+  <small>Onkyo · Home cinéma 5.1.2</small>
+  <span>EXPLORER →</span>
+ </div>
+</div>
+
+<div class="card" onclick="openPanel(3)">
+ <img src="https://mgmall.s3.amazonaws.com/img/022026/9689d734372b6d55b005a13c005b3a46530e447a.jpg" alt="Réseau domestique">
+ <div class="info">
+  <strong>FREEBOX</strong>
+  <small>Freebox Pop · Réseau</small>
+  <span>EXPLORER →</span>
+ </div>
+</div>
+
+<div class="card" onclick="openPanel(4)">
+ <img src="https://www.avconceptproducts.com/images/climatisation/domotique-control4.webp" alt="Domotique confort">
+ <div class="info">
+  <strong>CONFORT</strong>
+  <small>Température · Maison</small>
+  <span>EXPLORER →</span>
+ </div>
+</div>
+
+<div class="card" onclick="openPanel(5)">
+ <img src="https://gritinsurance.com/hubfs/5%20High-Value%20Home%20Insurance%20Differences%20Every%20Homeowner%20Should%20Know.jpeg" alt="Maison et jardin">
+ <div class="info">
+  <strong>MAISON & MÉTÉO</strong>
+  <small>Extérieur · Informations</small>
+  <span>EXPLORER →</span>
+ </div>
+</div>
+
+</div>
+
+<div class="banner">
+ <strong>♛ UNIVERSAL CONTROL ♛</strong>
+ <p>Votre maison. Votre univers. Un seul contrôle.</p>
+</div>
+
+<footer>
+ UNIVERSAL CONTROL · HOME AUTOMATION
+</footer>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+ <div class="panel">
+  <img id="panelImage" src="" alt="">
+  <div class="panel-content">
+   <h3 id="panelTitle"></h3>
+   <p id="panelDescription"></p>
+   <p>État : espace de commande à configurer.</p>
+   <button onclick="closePanel()">FERMER</button>
+  </div>
+ </div>
+</div>
 
 <script>
+const sections=[
+ ["ÉCLAIRAGE","Philips Hue : gestion des lumières, couleurs, intensité et ambiances de la maison."],
+ ["TÉLÉVISION","Samsung Neo QLED : préparation des commandes TV et des sources compatibles."],
+ ["CINÉMA","Onkyo : préparation du contrôle du volume, des entrées et du système home cinéma."],
+ ["FREEBOX","Freebox Pop : espace dédié au multimédia et aux fonctions réseau compatibles."],
+ ["CONFORT","Préparation du contrôle des équipements de confort compatibles."],
+ ["MAISON & MÉTÉO","Informations extérieures et météo de la maison."]
+];
+
+function openPanel(index){
+ document.getElementById("panelTitle").textContent=sections[index][0];
+ document.getElementById("panelDescription").textContent=sections[index][1];
+ document.getElementById("panelImage").src=
+ document.querySelectorAll(".card img")[index].src;
+ document.getElementById("modal").classList.add("open");
+}
+function closePanel(){
+ document.getElementById("modal").classList.remove("open");
+}
+function closeOutside(event){
+ if(event.target.id==="modal")closePanel();
+}
 function updateDate(){
  document.getElementById("date").textContent=
  new Date().toLocaleString("fr-FR",{
@@ -75,5 +277,6 @@ function updateDate(){
 updateDate();
 setInterval(updateDate,60000);
 </script>
+
 </body>
 </html>

@@ -7,183 +7,85 @@
 <title>UNIVERSAL CONTROL</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:20px;background:#080808;
- color:#f5f0e5;font-family:Arial,sans-serif;
-}
+body{margin:0;padding:20px;background:#080808;color:#f5f0e5;font-family:Arial,sans-serif}
 header{padding:0 0 25px;border-bottom:1px solid #b99a55}
 .logo{color:#d8b66d;letter-spacing:5px;font-size:11px;margin:15px 0}
 .date{color:#aaa;font-size:13px}
-.hero-banner{
- width:100%;height:230px;overflow:hidden;
- border-radius:17px;border:1px solid #d8b66d;
- box-shadow:0 0 18px rgba(216,182,109,.3)
-}
-.hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-banner{width:100%;height:230px;overflow:hidden;border-radius:17px;border:1px solid #d8b66d;box-shadow:0 0 18px rgba(216,182,109,.3)}
+.hero-banner img{width:100%;height:100%;object-fit:cover;display:block}
 h2{color:#d8b66d;font-size:15px;letter-spacing:3px;margin:30px 0 20px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.card{
- position:relative;height:190px;overflow:hidden;
- border:2px solid transparent;border-radius:15px;
- background:#222;cursor:pointer;isolation:isolate;
- box-shadow:0 0 5px #00d9ff,0 0 12px rgba(0,217,255,.55),0 0 22px rgba(160,0,255,.35);
- animation:neonPulse 4s ease-in-out infinite;transition:transform .3s
-}
-.card::before{
- content:"";position:absolute;inset:0;z-index:3;
- border-radius:13px;border:2px solid transparent;
- background:linear-gradient(135deg,#00eaff,#a100ff,#ff32c8,#00eaff) border-box;
- -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
- -webkit-mask-composite:xor;mask-composite:exclude;
- pointer-events:none;animation:neonColors 6s linear infinite
-}
-@keyframes neonPulse{
- 0%,100%{box-shadow:0 0 5px #00d9ff,0 0 12px rgba(0,217,255,.5),0 0 22px rgba(160,0,255,.3)}
- 50%{box-shadow:0 0 9px #ff32c8,0 0 20px rgba(255,50,200,.65),0 0 32px rgba(100,0,255,.5)}
-}
+.card{position:relative;height:190px;overflow:hidden;border:2px solid transparent;border-radius:15px;background:#222;cursor:pointer;isolation:isolate;box-shadow:0 0 5px #00d9ff,0 0 12px rgba(0,217,255,.55),0 0 22px rgba(160,0,255,.35);animation:neonPulse 4s ease-in-out infinite;transition:transform .3s}
+.card::before{content:"";position:absolute;inset:0;z-index:3;border-radius:13px;border:2px solid transparent;background:linear-gradient(135deg,#00eaff,#a100ff,#ff32c8,#00eaff) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:neonColors 6s linear infinite}
+@keyframes neonPulse{0%,100%{box-shadow:0 0 5px #00d9ff,0 0 12px rgba(0,217,255,.5),0 0 22px rgba(160,0,255,.3)}50%{box-shadow:0 0 9px #ff32c8,0 0 20px rgba(255,50,200,.65),0 0 32px rgba(100,0,255,.5)}}
 @keyframes neonColors{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
 .card:active{transform:scale(.97)}
 .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .card:active img{transform:scale(1.05)}
-.card:after{
- content:"";position:absolute;inset:0;z-index:1;
- background:linear-gradient(to bottom,transparent 15%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.92) 100%);
- pointer-events:none
-}
+.card:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,transparent 15%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.92) 100%);pointer-events:none}
 .info{position:absolute;z-index:2;bottom:14px;left:13px;right:10px}
 .info strong{display:block;color:#f0d18a;font-size:14px;letter-spacing:1.5px}
 .info small{display:block;color:#eee;font-size:11px;margin-top:7px}
 .info span{display:block;color:#d8b66d;font-size:9px;margin-top:8px;letter-spacing:1px}
-.banner{
- margin-top:28px;padding:25px 12px;text-align:center;
- border:1px solid #79643c;border-radius:15px;
- background:linear-gradient(135deg,#252016,#101010);
- box-shadow:0 0 18px rgba(216,182,109,.15)
-}
+.banner{margin-top:28px;padding:25px 12px;text-align:center;border:1px solid #79643c;border-radius:15px;background:linear-gradient(135deg,#252016,#101010);box-shadow:0 0 18px rgba(216,182,109,.15)}
 .banner strong{color:#d8b66d;letter-spacing:3px}
 .banner p{color:#aaa;font-size:12px}
 footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
-/* GRANDE VAGUE D'EAU PLEIN ÉCRAN */
-.water-transition{
- position:fixed;inset:0;z-index:200;
- pointer-events:none;opacity:0;
- --wave-x:50vw;--wave-y:50vh;
- clip-path:circle(0 at var(--wave-x) var(--wave-y));
- background:
-  radial-gradient(circle at var(--wave-x) var(--wave-y),
-   rgba(220,255,255,.65) 0%,
-   rgba(0,238,255,.34) 12%,
-   rgba(0,100,255,.22) 35%,
-   rgba(80,0,180,.25) 62%,
-   rgba(0,0,0,.92) 100%);
- backdrop-filter:blur(8px) saturate(1.5);
- -webkit-backdrop-filter:blur(8px) saturate(1.5);
-}
-.water-transition.play{
- animation:waterFlood 1.35s cubic-bezier(.15,.7,.2,1) forwards
-}
-.water-transition::before,
-.water-transition::after{
- content:"";position:absolute;
- left:var(--wave-x);top:var(--wave-y);
- width:30vmin;height:30vmin;
- border:3px solid rgba(120,250,255,.95);
- border-radius:50%;
- transform:translate(-50%,-50%) scale(.1);
- box-shadow:0 0 18px #00eaff,0 0 45px rgba(0,220,255,.8),inset 0 0 25px rgba(0,220,255,.5);
- opacity:0
-}
-.water-transition.play::before{
- animation:waterRing 1.15s ease-out forwards
-}
-.water-transition.play::after{
- border-width:2px;width:55vmin;height:55vmin;
- border-color:rgba(180,100,255,.8);
- animation:waterRing 1.3s .12s ease-out forwards
-}
-@keyframes waterFlood{
- 0%{opacity:0;clip-path:circle(0 at var(--wave-x) var(--wave-y))}
- 12%{opacity:1}
- 75%{opacity:1}
- 100%{opacity:0;clip-path:circle(150vmax at var(--wave-x) var(--wave-y))}
-}
-@keyframes waterRing{
- 0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}
- 15%{opacity:1}
- 100%{opacity:0;transform:translate(-50%,-50%) scale(5.5)}
-}
+/* VAGUE D'EAU */
+.water-transition{position:fixed;inset:0;z-index:200;pointer-events:none;opacity:0;--wave-x:50vw;--wave-y:50vh;clip-path:circle(0 at var(--wave-x) var(--wave-y));background:radial-gradient(circle at var(--wave-x) var(--wave-y),rgba(220,255,255,.65),rgba(0,238,255,.34) 12%,rgba(0,100,255,.22) 35%,rgba(80,0,180,.25) 62%,rgba(0,0,0,.92));backdrop-filter:blur(8px) saturate(1.5)}
+.water-transition.play{animation:waterFlood 1.35s cubic-bezier(.15,.7,.2,1) forwards}
+.water-transition:before,.water-transition:after{content:"";position:absolute;left:var(--wave-x);top:var(--wave-y);width:30vmin;height:30vmin;border:3px solid rgba(120,250,255,.95);border-radius:50%;transform:translate(-50%,-50%) scale(.1);box-shadow:0 0 18px #00eaff,0 0 45px rgba(0,220,255,.8);opacity:0}
+.water-transition.play:before{animation:waterRing 1.15s ease-out forwards}
+.water-transition.play:after{border-width:2px;width:55vmin;height:55vmin;border-color:rgba(180,100,255,.8);animation:waterRing 1.3s .12s ease-out forwards}
+@keyframes waterFlood{0%{opacity:0;clip-path:circle(0 at var(--wave-x) var(--wave-y))}12%,75%{opacity:1}100%{opacity:0;clip-path:circle(150vmax at var(--wave-x) var(--wave-y))}}
+@keyframes waterRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(5.5)}}
 /* ÉCRAN IMMERSIF */
-.category-screen{
- display:none;position:fixed;inset:0;z-index:100;
- overflow-y:auto;background:#080808
-}
+.category-screen{display:none;position:fixed;inset:0;z-index:100;overflow-y:auto;background:#080808}
 .category-screen.open{display:block;animation:waterReveal .8s ease both}
-@keyframes waterReveal{
- from{opacity:0;filter:blur(15px);transform:scale(1.025)}
- to{opacity:1;filter:blur(0);transform:scale(1)}
-}
-.category-background{
- position:fixed;inset:0;z-index:0;
- background-size:cover;background-position:center;background-repeat:no-repeat;
- transform:scale(1.02)
-}
-.category-background:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.72) 48%,#080808 100%)
-}
-.category-content{
- position:relative;z-index:2;min-height:100vh;
- padding:25px 20px 45px;display:flex;flex-direction:column
-}
+@keyframes waterReveal{from{opacity:0;filter:blur(15px);transform:scale(1.025)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+.category-background{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat;transform:scale(1.02)}
+.category-background:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.72) 48%,#080808 100%)}
+.category-content{position:relative;z-index:2;min-height:100vh;padding:25px 20px 45px;display:flex;flex-direction:column}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.back-button{
- padding:12px 17px;color:#f0d18a;background:rgba(0,0,0,.65);
- border:1px solid #d8b66d;border-radius:9px;
- font-size:12px;letter-spacing:1px;cursor:pointer
-}
+.back-button{padding:12px 17px;color:#f0d18a;background:rgba(0,0,0,.65);border:1px solid #d8b66d;border-radius:9px;font-size:12px;letter-spacing:1px;cursor:pointer}
 .category-logo{color:#d8b66d;font-size:10px;letter-spacing:3px}
-.category-heading{margin-top:22vh;max-width:650px}
+.category-heading{margin-top:18vh;max-width:650px}
 .category-heading .small-title{color:#d8b66d;font-size:11px;letter-spacing:4px}
-.category-heading h1{
- color:#f5d58c;font-size:clamp(30px,8vw,52px);
- letter-spacing:3px;margin:12px 0;
- text-shadow:0 0 20px rgba(216,182,109,.5)
-}
+.category-heading h1{color:#f5d58c;font-size:clamp(30px,8vw,52px);letter-spacing:3px;margin:12px 0;text-shadow:0 0 20px rgba(216,182,109,.5)}
 .category-heading p{color:#eee;font-size:15px;line-height:1.7;max-width:500px}
-.category-divider{
- width:100px;height:2px;margin:20px 0;
- background:linear-gradient(90deg,#d8b66d,#00d9ff,transparent);
- box-shadow:0 0 12px #00d9ff
-}
-.command-area{
- margin-top:30px;padding:22px;max-width:600px;
- border:1px solid rgba(216,182,109,.55);border-radius:15px;
- background:rgba(8,8,8,.78);backdrop-filter:blur(12px);
- box-shadow:0 0 20px rgba(0,217,255,.15)
-}
-.command-area h2{margin:0 0 12px;color:#f0d18a;font-size:14px;letter-spacing:2px}
-.command-area p{color:#bbb;font-size:13px;line-height:1.6;margin:0}
-.status{
- display:inline-block;margin-top:16px;padding:9px 12px;
- border:1px solid #79643c;border-radius:7px;
- color:#d8b66d;font-size:10px;letter-spacing:1px
-}
-@media(max-width:360px){
- body{padding:12px}.card{height:165px}.hero-banner{height:180px}
- .category-content{padding:18px 14px}.category-heading{margin-top:17vh}
-}
-@media(prefers-reduced-motion:reduce){
- .card,.card::before,.category-screen,.water-transition,
- .water-transition::before,.water-transition::after{animation:none!important}
-}
+.category-divider{width:100px;height:2px;margin:20px 0;background:linear-gradient(90deg,#d8b66d,#00d9ff,transparent);box-shadow:0 0 12px #00d9ff}
+.command-area{margin-top:30px;padding:22px;max-width:650px;border:1px solid rgba(216,182,109,.55);border-radius:15px;background:rgba(8,8,8,.82);backdrop-filter:blur(12px);box-shadow:0 0 20px rgba(0,217,255,.15)}
+.command-area h2{margin:0 0 15px;color:#f0d18a;font-size:14px;letter-spacing:2px}
+.command-area p{color:#bbb;font-size:13px;line-height:1.6}
+.status{display:inline-block;margin-top:16px;padding:9px 12px;border:1px solid #79643c;border-radius:7px;color:#d8b66d;font-size:10px;letter-spacing:1px}
+/* PIÈCES */
+.room-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.room-card{width:100%;padding:22px;text-align:left;border:1px solid #d8b66d;border-radius:13px;background:linear-gradient(120deg,rgba(40,32,18,.95),rgba(5,5,5,.95));color:#f5d58c;cursor:pointer;box-shadow:0 0 15px rgba(0,217,255,.13)}
+.room-card strong{display:block;font-size:17px;letter-spacing:2px}
+.room-card span{display:block;margin-top:8px;color:#bbb;font-size:12px}
+.room-card em{display:block;margin-top:13px;color:#00d9ff;font-size:10px;font-style:normal;letter-spacing:2px}
+/* COMMANDES HUE */
+.hue-list{display:grid;gap:14px;margin-top:18px}
+.hue-card{padding:16px;border:1px solid #79643c;border-radius:12px;background:rgba(0,0,0,.78)}
+.hue-card h3{margin:0 0 12px;color:#f0d18a;font-size:14px;letter-spacing:1px}
+.hue-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hue-button{padding:10px 14px;border:1px solid #d8b66d;border-radius:8px;background:#17130c;color:#f0d18a;cursor:pointer}
+.hue-button:disabled{opacity:.35;cursor:not-allowed}
+.hue-card input[type=range]{width:100%;accent-color:#d8b66d;margin:15px 0}
+.hue-colors{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hue-color{width:34px;height:34px;border-radius:50%;border:2px solid white;cursor:pointer}
+.hue-message{color:#d8b66d;font-size:12px;margin-top:12px}
+.room-back{margin-bottom:15px}
+.muted{color:#aaa;font-size:12px;line-height:1.6}
+@media(max-width:360px){body{padding:12px}.card{height:165px}.hero-banner{height:180px}.category-content{padding:18px 14px}.category-heading{margin-top:13vh}.command-area{padding:16px}}
+@media(prefers-reduced-motion:reduce){.card,.card:before,.category-screen,.water-transition,.water-transition:before,.water-transition:after{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="water-transition" id="waterTransition"></div>
 <header>
  <div class="hero-banner">
-  <img src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png"
-   alt="DeLorean devant le cinéma UNIVERSAL CONTROL avec hoverboard">
+  <img src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png" alt="Universel Control">
  </div>
  <div class="logo">♛ MA MAISON CONNECTÉE</div>
  <div class="date" id="date"></div>
@@ -237,7 +139,7 @@ footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
    <div class="category-divider"></div>
    <p id="panelDescription"></p>
   </div>
-  <div class="command-area">
+  <div class="command-area" id="commandArea">
    <h2>ESPACE DE COMMANDE</h2>
    <p id="panelDetails"></p>
    <div class="status">ESPACE À CONFIGURER</div>
@@ -246,61 +148,24 @@ footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
 </div>
 <script>
 const sections=[
- {
-  title:"ÉCLAIRAGE",
-  description:"Créez l'ambiance lumineuse de votre maison. Retrouvez ici votre univers Philips Hue.",
-  details:"Philips Hue · Lumières · Couleurs · Intensité",
-  image:"https://smartstepautomation.com/images/smart_rgb_strip.webp"
- },
- {
-  title:"TV SALON",
-  description:"Bienvenue dans votre espace télévision du salon. Votre Samsung Neo QLED au cœur de votre maison.",
-  details:"Samsung Neo QLED · Télévision du salon",
-  image:"https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840"
- },
- {
-  title:"TV VÉRANDA",
-  description:"Votre espace télévision dédié à la véranda, dans une ambiance lumineuse et moderne.",
-  details:"Samsung · Télévision de la véranda",
-  image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200"
- },
- {
-  title:"CINÉMA",
-  description:"Plongez dans votre salle de cinéma privée et retrouvez l'univers de votre installation home cinéma.",
-  details:"Onkyo TX-NR575E · Home cinéma 5.1.2",
-  image:"https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png"
- },
- {
-  title:"FREEBOX & RÉSEAU",
-  description:"Votre espace multimédia et réseau. Retrouvez vos équipements connectés au même endroit.",
-  details:"Freebox Pop · Réseau domestique",
-  image:"https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg"
- },
- {
-  title:"CAMÉRA",
-  description:"Votre espace consacré à la sécurité et à la visualisation de vos caméras compatibles.",
-  details:"Surveillance · Caméras compatibles",
-  image:"https://www.simplifitech.ai/security_img.png"
- },
- {
-  title:"MAISON & MÉTÉO",
-  description:"Retrouvez votre espace maison, les informations extérieures et la météo.",
-  details:"Maison · Extérieur · Météo",
-  image:"https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg"
- }
+ {title:"ÉCLAIRAGE",description:"Choisissez une pièce pour retrouver et piloter ses lumières Philips Hue.",details:"Salon · Cuisine · Véranda",image:"https://smartstepautomation.com/images/smart_rgb_strip.webp"},
+ {title:"TV SALON",description:"Bienvenue dans votre espace télévision du salon. Votre Samsung Neo QLED au cœur de votre maison.",details:"Samsung Neo QLED · Télévision du salon",image:"https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840"},
+ {title:"TV VÉRANDA",description:"Votre espace télévision dédié à la véranda, dans une ambiance lumineuse et moderne.",details:"Samsung · Télévision de la véranda",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200"},
+ {title:"CINÉMA",description:"Plongez dans votre salle de cinéma privée et retrouvez l'univers de votre installation home cinéma.",details:"Onkyo TX-NR575E · Home cinéma 5.1.2",image:"https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png"},
+ {title:"FREEBOX & RÉSEAU",description:"Votre espace multimédia et réseau. Retrouvez vos équipements connectés au même endroit.",details:"Freebox Pop · Réseau domestique",image:"https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg"},
+ {title:"CAMÉRA",description:"Votre espace consacré à la sécurité et à la visualisation de vos caméras compatibles.",details:"Surveillance · Caméras compatibles",image:"https://www.simplifitech.ai/security_img.png"},
+ {title:"MAISON & MÉTÉO",description:"Retrouvez votre espace maison, les informations extérieures et la météo.",details:"Maison · Extérieur · Météo",image:"https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg"}
 ];
 let opening=false;
+let allLights=[];
+let currentRoom="";
 function openPanel(index,event){
  if(opening)return;
  opening=true;
  const section=sections[index];
  const wave=document.getElementById("waterTransition");
- let x=window.innerWidth/2;
- let y=window.innerHeight/2;
- if(event && Number.isFinite(event.clientX)){
-  x=event.clientX;
-  y=event.clientY;
- }
+ let x=window.innerWidth/2,y=window.innerHeight/2;
+ if(event && Number.isFinite(event.clientX)){x=event.clientX;y=event.clientY}
  wave.style.setProperty("--wave-x",x+"px");
  wave.style.setProperty("--wave-y",y+"px");
  wave.classList.remove("play");
@@ -309,32 +174,150 @@ function openPanel(index,event){
  document.getElementById("panelTitle").textContent=section.title;
  document.getElementById("panelDescription").textContent=section.description;
  document.getElementById("panelDetails").textContent=section.details;
- document.getElementById("categoryBackground").style.backgroundImage=
-  "url('"+section.image+"')";
- setTimeout(function(){
+ document.getElementById("categoryBackground").style.backgroundImage="url('"+section.image+"')";
+ const area=document.getElementById("commandArea");
+ if(index===0){
+  renderRooms();
+ }else{
+  area.innerHTML='<h2>ESPACE DE COMMANDE</h2><p>'+section.details+'</p><div class="status">ESPACE À CONFIGURER</div>';
+ }
+ setTimeout(()=>{
   document.getElementById("categoryScreen").classList.add("open");
   document.body.style.overflow="hidden";
  },450);
- setTimeout(function(){
-  wave.classList.remove("play");
-  opening=false;
- },1400);
+ setTimeout(()=>{wave.classList.remove("play");opening=false},1400);
 }
 function closePanel(){
  document.getElementById("categoryScreen").classList.remove("open");
  document.body.style.overflow="";
  opening=false;
 }
-function updateDate(){
- document.getElementById("date").textContent=
- new Date().toLocaleString("fr-FR",{
-  weekday:"long",day:"numeric",month:"long",
-  hour:"2-digit",minute:"2-digit"
+function renderRooms(){
+ const area=document.getElementById("commandArea");
+ area.innerHTML=`
+  <h2>CHOISIR UNE PIÈCE</h2>
+  <p class="muted">Sélectionnez une pièce pour accéder à ses lumières.</p>
+  <div class="room-grid">
+   <button class="room-card" onclick="openRoom('salon')">
+    <strong>♛ SALON</strong><span>Deux lumières Ange · Colone · Spot</span><em>OUVRIR LA PIÈCE →</em>
+   </button>
+   <button class="room-card" onclick="openRoom('cuisine')">
+    <strong>♛ CUISINE</strong><span>Éclairage de la cuisine</span><em>OUVRIR LA PIÈCE →</em>
+   </button>
+   <button class="room-card" onclick="openRoom('veranda')">
+    <strong>♛ VÉRANDA</strong><span>Lampe Nuage</span><em>OUVRIR LA PIÈCE →</em>
+   </button>
+  </div>
+  <div class="hue-message" id="hueStatus">Connexion au serveur Philips Hue…</div>`;
+ loadLights();
+}
+async function loadLights(){
+ const status=document.getElementById("hueStatus");
+ try{
+  const response=await fetch("/api/lights");
+  if(!response.ok)throw new Error("Serveur Hue indisponible ("+response.status+")");
+  allLights=await response.json();
+  if(status)status.textContent="Philips Hue connecté · "+allLights.length+" lumière(s) détectée(s)";
+  if(currentRoom)renderRoomLights(currentRoom);
+ }catch(error){
+  if(status)status.textContent="Impossible de charger les lumières. Vérifiez que le serveur PC est démarré.";
+ }
+}
+function getRoomLights(room){
+ return allLights.filter(light=>{
+  const name=(light.name||"").toLowerCase();
+  if(room==="salon")return /ange|colone|spot/.test(name);
+  if(room==="cuisine")return /cuisine/.test(name);
+  if(room==="veranda")return /nuage|véranda|veranda/.test(name);
+  return false;
  });
 }
-document.addEventListener("keydown",function(event){
- if(event.key==="Escape")closePanel();
-});
+function openRoom(room){
+ currentRoom=room;
+ const names={salon:"SALON",cuisine:"CUISINE",veranda:"VÉRANDA"};
+ document.getElementById("panelTitle").textContent=names[room];
+ document.getElementById("panelDescription").textContent="Commandes individuelles de vos éclairages Philips Hue.";
+ renderRoomLights(room);
+}
+function backToRooms(){
+ currentRoom="";
+ document.getElementById("panelTitle").textContent="ÉCLAIRAGE";
+ document.getElementById("panelDescription").textContent="Choisissez une pièce pour retrouver et piloter ses lumières Philips Hue.";
+ renderRooms();
+}
+function renderRoomLights(room){
+ const area=document.getElementById("commandArea");
+ if(!area)return;
+ const lights=getRoomLights(room);
+ const names={salon:"SALON",cuisine:"CUISINE",veranda:"VÉRANDA"};
+ let html='<button class="back-button room-back" onclick="backToRooms()">← PIÈCES</button>';
+ html+='<h2>LUMIÈRES DU '+names[room]+'</h2>';
+ if(!lights.length){
+  html+='<p class="muted">Aucune lumière correspondante détectée pour le moment. Vérifiez le nom de cette lumière dans votre application Philips Hue et assurez-vous que le serveur est connecté.</p>';
+ }else{
+  html+='<div class="hue-list">';
+  const counts={};
+  lights.forEach(light=>{
+   let label=light.name||"Lumière";
+   if(label.toLowerCase()==="ange"){
+    counts.ange=(counts.ange||0)+1;
+    label="Ange "+counts.ange;
+   }
+   const unavailable=light.reachable===false;
+   const brightness=Math.max(1,Math.min(100,Math.round((light.brightness||1)*100/254)));
+   html+=`
+    <div class="hue-card">
+     <h3>${escapeHTML(label)}</h3>
+     <div class="hue-line">
+      <span class="muted">${unavailable?"Hors ligne":(light.on?"Allumée":"Éteinte")}</span>
+      <button class="hue-button" ${unavailable?"disabled":""} onclick="toggleLight(${Number(light.id)},${!light.on})">${light.on?"ÉTEINDRE":"ALLUMER"}</button>
+     </div>
+     <p class="muted">Luminosité : <span id="brightnessText${Number(light.id)}">${brightness}%</span></p>
+     <input type="range" min="1" max="100" value="${brightness}" ${unavailable?"disabled":""}
+      oninput="document.getElementById('brightnessText${Number(light.id)}').textContent=this.value+'%'"
+      onchange="changeBrightness(${Number(light.id)},this.value)">
+     <div class="muted">Couleurs</div>
+     <div class="hue-colors">
+      <button class="hue-color" title="Blanc chaud" style="background:#ffd28a" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},8000,120)"></button>
+      <button class="hue-color" title="Rouge" style="background:#ff3030" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},0,254)"></button>
+      <button class="hue-color" title="Bleu" style="background:#236bff" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},43000,254)"></button>
+      <button class="hue-color" title="Vert" style="background:#26d66b" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},25000,254)"></button>
+      <button class="hue-color" title="Violet" style="background:#a34cff" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},50000,254)"></button>
+      <button class="hue-color" title="Rose" style="background:#ff65bd" ${unavailable?"disabled":""} onclick="changeColor(${Number(light.id)},57000,254)"></button>
+     </div>
+     ${unavailable?'<div class="hue-message">Cette lumière est actuellement inaccessible.</div>':''}
+    </div>`;
+  });
+  html+='</div>';
+ }
+ area.innerHTML=html;
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+}
+async function sendLightCommand(id,data){
+ try{
+  const response=await fetch("/api/lights/"+id,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Commande impossible");
+  await loadLights();
+ }catch(error){
+  alert("Commande Hue impossible : "+error.message);
+ }
+}
+function toggleLight(id,on){sendLightCommand(id,{on})}
+function changeBrightness(id,value){sendLightCommand(id,{brightness:Number(value)})}
+function changeColor(id,hue,saturation){sendLightCommand(id,{hue,saturation})}
+function updateDate(){
+ document.getElementById("date").textContent=new Date().toLocaleString("fr-FR",{
+  weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"
+ });
+}
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closePanel()});
 updateDate();
 setInterval(updateDate,60000);
 </script>

@@ -8,365 +8,181 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- padding:20px;
- background:#080808;
- color:#f5f0e5;
- font-family:Arial,sans-serif;
+ margin:0;padding:20px;background:#080808;
+ color:#f5f0e5;font-family:Arial,sans-serif;
 }
-header{
- padding:0 0 25px;
- border-bottom:1px solid #b99a55;
-}
-.logo{
- color:#d8b66d;
- letter-spacing:5px;
- font-size:11px;
- margin:15px 0;
-}
-.date{
- color:#aaa;
- font-size:13px;
-}
+header{padding:0 0 25px;border-bottom:1px solid #b99a55}
+.logo{color:#d8b66d;letter-spacing:5px;font-size:11px;margin:15px 0}
+.date{color:#aaa;font-size:13px}
 .hero-banner{
- width:100%;
- height:230px;
- overflow:hidden;
- border-radius:17px;
- border:1px solid #d8b66d;
- box-shadow:0 0 18px rgba(216,182,109,.3);
+ width:100%;height:230px;overflow:hidden;
+ border-radius:17px;border:1px solid #d8b66d;
+ box-shadow:0 0 18px rgba(216,182,109,.3)
 }
-.hero-banner img{
- width:100%;
- height:100%;
- object-fit:cover;
- object-position:center;
- display:block;
-}
-h2{
- color:#d8b66d;
- font-size:15px;
- letter-spacing:3px;
- margin:30px 0 20px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:17px;
-}
+.hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+h2{color:#d8b66d;font-size:15px;letter-spacing:3px;margin:30px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .card{
- position:relative;
- height:190px;
- overflow:hidden;
- border:2px solid transparent;
- border-radius:15px;
- background:#222;
- cursor:pointer;
- isolation:isolate;
- box-shadow:
- 0 0 5px #00d9ff,
- 0 0 12px rgba(0,217,255,.55),
- 0 0 22px rgba(160,0,255,.35);
- animation:neonPulse 4s ease-in-out infinite;
- transition:transform .3s;
+ position:relative;height:190px;overflow:hidden;
+ border:2px solid transparent;border-radius:15px;
+ background:#222;cursor:pointer;isolation:isolate;
+ box-shadow:0 0 5px #00d9ff,0 0 12px rgba(0,217,255,.55),0 0 22px rgba(160,0,255,.35);
+ animation:neonPulse 4s ease-in-out infinite;transition:transform .3s
 }
 .card::before{
- content:"";
- position:absolute;
- inset:0;
- z-index:3;
- border-radius:13px;
- border:2px solid transparent;
- background:
- linear-gradient(135deg,#00eaff,#a100ff,#ff32c8,#00eaff)
- border-box;
- -webkit-mask:
- linear-gradient(#fff 0 0) padding-box,
- linear-gradient(#fff 0 0);
- -webkit-mask-composite:xor;
- mask-composite:exclude;
- pointer-events:none;
- animation:neonColors 6s linear infinite;
+ content:"";position:absolute;inset:0;z-index:3;
+ border-radius:13px;border:2px solid transparent;
+ background:linear-gradient(135deg,#00eaff,#a100ff,#ff32c8,#00eaff) border-box;
+ -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ pointer-events:none;animation:neonColors 6s linear infinite
 }
 @keyframes neonPulse{
- 0%,100%{
-  box-shadow:0 0 5px #00d9ff,
-  0 0 12px rgba(0,217,255,.5),
-  0 0 22px rgba(160,0,255,.3);
- }
- 50%{
-  box-shadow:0 0 9px #ff32c8,
-  0 0 20px rgba(255,50,200,.65),
-  0 0 32px rgba(100,0,255,.5);
- }
+ 0%,100%{box-shadow:0 0 5px #00d9ff,0 0 12px rgba(0,217,255,.5),0 0 22px rgba(160,0,255,.3)}
+ 50%{box-shadow:0 0 9px #ff32c8,0 0 20px rgba(255,50,200,.65),0 0 32px rgba(100,0,255,.5)}
 }
-@keyframes neonColors{
- 0%{filter:hue-rotate(0deg)}
- 100%{filter:hue-rotate(360deg)}
-}
+@keyframes neonColors{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
 .card:active{transform:scale(.97)}
-.card img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
- transition:transform .4s;
-}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .card:active img{transform:scale(1.05)}
 .card:after{
- content:"";
- position:absolute;
- inset:0;
- z-index:1;
- background:linear-gradient(
-  to bottom,
-  transparent 15%,
-  rgba(0,0,0,.15) 40%,
-  rgba(0,0,0,.92) 100%
- );
- pointer-events:none;
+ content:"";position:absolute;inset:0;z-index:1;
+ background:linear-gradient(to bottom,transparent 15%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.92) 100%);
+ pointer-events:none
 }
-.info{
- position:absolute;
- z-index:2;
- bottom:14px;
- left:13px;
- right:10px;
-}
-.info strong{
- display:block;
- color:#f0d18a;
- font-size:14px;
- letter-spacing:1.5px;
-}
-.info small{
- display:block;
- color:#eee;
- font-size:11px;
- margin-top:7px;
-}
-.info span{
- display:block;
- color:#d8b66d;
- font-size:9px;
- margin-top:8px;
- letter-spacing:1px;
-}
+.info{position:absolute;z-index:2;bottom:14px;left:13px;right:10px}
+.info strong{display:block;color:#f0d18a;font-size:14px;letter-spacing:1.5px}
+.info small{display:block;color:#eee;font-size:11px;margin-top:7px}
+.info span{display:block;color:#d8b66d;font-size:9px;margin-top:8px;letter-spacing:1px}
 .banner{
- margin-top:28px;
- padding:25px 12px;
- text-align:center;
- border:1px solid #79643c;
- border-radius:15px;
+ margin-top:28px;padding:25px 12px;text-align:center;
+ border:1px solid #79643c;border-radius:15px;
  background:linear-gradient(135deg,#252016,#101010);
- box-shadow:0 0 18px rgba(216,182,109,.15);
+ box-shadow:0 0 18px rgba(216,182,109,.15)
 }
-.banner strong{
- color:#d8b66d;
- letter-spacing:3px;
-}
-.banner p{
- color:#aaa;
- font-size:12px;
-}
-footer{
- text-align:center;
- color:#777;
- font-size:10px;
- margin:30px 0;
-}
-/* EFFET VAGUE D'EAU */
+.banner strong{color:#d8b66d;letter-spacing:3px}
+.banner p{color:#aaa;font-size:12px}
+footer{text-align:center;color:#777;font-size:10px;margin:30px 0}
+/* GRANDE VAGUE D'EAU PLEIN ÉCRAN */
 .water-transition{
- position:fixed;
- z-index:200;
- pointer-events:none;
- width:20px;
- height:20px;
- border-radius:50%;
- left:50%;
- top:50%;
- opacity:0;
- transform:translate(-50%,-50%) scale(0);
- background:radial-gradient(
-  circle,
-  transparent 35%,
-  rgba(0,238,255,.75) 43%,
-  rgba(130,50,255,.45) 49%,
-  transparent 58%
- );
- filter:blur(2px);
- box-shadow:0 0 25px rgba(0,220,255,.6);
+ position:fixed;inset:0;z-index:200;
+ pointer-events:none;opacity:0;
+ --wave-x:50vw;--wave-y:50vh;
+ clip-path:circle(0 at var(--wave-x) var(--wave-y));
+ background:
+  radial-gradient(circle at var(--wave-x) var(--wave-y),
+   rgba(220,255,255,.65) 0%,
+   rgba(0,238,255,.34) 12%,
+   rgba(0,100,255,.22) 35%,
+   rgba(80,0,180,.25) 62%,
+   rgba(0,0,0,.92) 100%);
+ backdrop-filter:blur(8px) saturate(1.5);
+ -webkit-backdrop-filter:blur(8px) saturate(1.5);
 }
 .water-transition.play{
- animation:waterWave .9s ease-out forwards;
+ animation:waterFlood 1.35s cubic-bezier(.15,.7,.2,1) forwards
 }
-@keyframes waterWave{
- 0%{
-  opacity:0;
-  transform:translate(-50%,-50%) scale(0);
- }
+.water-transition::before,
+.water-transition::after{
+ content:"";position:absolute;
+ left:var(--wave-x);top:var(--wave-y);
+ width:30vmin;height:30vmin;
+ border:3px solid rgba(120,250,255,.95);
+ border-radius:50%;
+ transform:translate(-50%,-50%) scale(.1);
+ box-shadow:0 0 18px #00eaff,0 0 45px rgba(0,220,255,.8),inset 0 0 25px rgba(0,220,255,.5);
+ opacity:0
+}
+.water-transition.play::before{
+ animation:waterRing 1.15s ease-out forwards
+}
+.water-transition.play::after{
+ border-width:2px;width:55vmin;height:55vmin;
+ border-color:rgba(180,100,255,.8);
+ animation:waterRing 1.3s .12s ease-out forwards
+}
+@keyframes waterFlood{
+ 0%{opacity:0;clip-path:circle(0 at var(--wave-x) var(--wave-y))}
+ 12%{opacity:1}
+ 75%{opacity:1}
+ 100%{opacity:0;clip-path:circle(150vmax at var(--wave-x) var(--wave-y))}
+}
+@keyframes waterRing{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}
  15%{opacity:1}
- 75%{opacity:.8}
- 100%{
-  opacity:0;
-  transform:translate(-50%,-50%) scale(100);
- }
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(5.5)}
 }
 /* ÉCRAN IMMERSIF */
 .category-screen{
- display:none;
- position:fixed;
- inset:0;
- z-index:100;
- overflow-y:auto;
- background:#080808;
+ display:none;position:fixed;inset:0;z-index:100;
+ overflow-y:auto;background:#080808
 }
-.category-screen.open{
- display:block;
- animation:waterReveal .65s ease both;
-}
+.category-screen.open{display:block;animation:waterReveal .8s ease both}
 @keyframes waterReveal{
- from{
-  opacity:0;
-  filter:blur(12px);
- }
- to{
-  opacity:1;
-  filter:blur(0);
- }
+ from{opacity:0;filter:blur(15px);transform:scale(1.025)}
+ to{opacity:1;filter:blur(0);transform:scale(1)}
 }
 .category-background{
- position:fixed;
- inset:0;
- z-index:0;
- background-size:cover;
- background-position:center;
- background-repeat:no-repeat;
- transform:scale(1.02);
- transition:background-image .3s;
+ position:fixed;inset:0;z-index:0;
+ background-size:cover;background-position:center;background-repeat:no-repeat;
+ transform:scale(1.02)
 }
 .category-background:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(
-  180deg,
-  rgba(0,0,0,.25),
-  rgba(0,0,0,.72) 48%,
-  #080808 100%
- );
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.72) 48%,#080808 100%)
 }
 .category-content{
- position:relative;
- z-index:2;
- min-height:100vh;
- padding:25px 20px 45px;
- display:flex;
- flex-direction:column;
+ position:relative;z-index:2;min-height:100vh;
+ padding:25px 20px 45px;display:flex;flex-direction:column
 }
-.topbar{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
-}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .back-button{
- padding:12px 17px;
- color:#f0d18a;
- background:rgba(0,0,0,.65);
- border:1px solid #d8b66d;
- border-radius:9px;
- font-size:12px;
- letter-spacing:1px;
- cursor:pointer;
+ padding:12px 17px;color:#f0d18a;background:rgba(0,0,0,.65);
+ border:1px solid #d8b66d;border-radius:9px;
+ font-size:12px;letter-spacing:1px;cursor:pointer
 }
-.category-logo{
- color:#d8b66d;
- font-size:10px;
- letter-spacing:3px;
-}
-.category-heading{
- margin-top:22vh;
- max-width:650px;
-}
-.category-heading .small-title{
- color:#d8b66d;
- font-size:11px;
- letter-spacing:4px;
-}
+.category-logo{color:#d8b66d;font-size:10px;letter-spacing:3px}
+.category-heading{margin-top:22vh;max-width:650px}
+.category-heading .small-title{color:#d8b66d;font-size:11px;letter-spacing:4px}
 .category-heading h1{
- color:#f5d58c;
- font-size:clamp(30px,8vw,52px);
- letter-spacing:3px;
- margin:12px 0;
- text-shadow:0 0 20px rgba(216,182,109,.5);
+ color:#f5d58c;font-size:clamp(30px,8vw,52px);
+ letter-spacing:3px;margin:12px 0;
+ text-shadow:0 0 20px rgba(216,182,109,.5)
 }
-.category-heading p{
- color:#eee;
- font-size:15px;
- line-height:1.7;
- max-width:500px;
-}
+.category-heading p{color:#eee;font-size:15px;line-height:1.7;max-width:500px}
 .category-divider{
- width:100px;
- height:2px;
- margin:20px 0;
+ width:100px;height:2px;margin:20px 0;
  background:linear-gradient(90deg,#d8b66d,#00d9ff,transparent);
- box-shadow:0 0 12px #00d9ff;
+ box-shadow:0 0 12px #00d9ff
 }
 .command-area{
- margin-top:30px;
- padding:22px;
- max-width:600px;
- border:1px solid rgba(216,182,109,.55);
- border-radius:15px;
- background:rgba(8,8,8,.78);
- backdrop-filter:blur(12px);
- box-shadow:0 0 20px rgba(0,217,255,.15);
+ margin-top:30px;padding:22px;max-width:600px;
+ border:1px solid rgba(216,182,109,.55);border-radius:15px;
+ background:rgba(8,8,8,.78);backdrop-filter:blur(12px);
+ box-shadow:0 0 20px rgba(0,217,255,.15)
 }
-.command-area h2{
- margin:0 0 12px;
- color:#f0d18a;
- font-size:14px;
- letter-spacing:2px;
-}
-.command-area p{
- color:#bbb;
- font-size:13px;
- line-height:1.6;
- margin:0;
-}
+.command-area h2{margin:0 0 12px;color:#f0d18a;font-size:14px;letter-spacing:2px}
+.command-area p{color:#bbb;font-size:13px;line-height:1.6;margin:0}
 .status{
- display:inline-block;
- margin-top:16px;
- padding:9px 12px;
- border:1px solid #79643c;
- border-radius:7px;
- color:#d8b66d;
- font-size:10px;
- letter-spacing:1px;
+ display:inline-block;margin-top:16px;padding:9px 12px;
+ border:1px solid #79643c;border-radius:7px;
+ color:#d8b66d;font-size:10px;letter-spacing:1px
 }
 @media(max-width:360px){
- body{padding:12px}
- .card{height:165px}
- .hero-banner{height:180px}
- .category-content{padding:18px 14px}
- .category-heading{margin-top:17vh}
+ body{padding:12px}.card{height:165px}.hero-banner{height:180px}
+ .category-content{padding:18px 14px}.category-heading{margin-top:17vh}
 }
 @media(prefers-reduced-motion:reduce){
- .card,.card::before,.category-screen,.water-transition{
-  animation:none;
- }
+ .card,.card::before,.category-screen,.water-transition,
+ .water-transition::before,.water-transition::after{animation:none!important}
 }
 </style>
 </head>
 <body>
-<!-- ONDE LUMINEUSE -->
 <div class="water-transition" id="waterTransition"></div>
 <header>
  <div class="hero-banner">
-  <img
-   src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png"
+  <img src="https://i.postimg.cc/5tV2mL35/A07BAD32-81D7-4883-867E-814D9D44CC39.png"
    alt="DeLorean devant le cinéma UNIVERSAL CONTROL avec hoverboard">
  </div>
  <div class="logo">♛ MA MAISON CONNECTÉE</div>
@@ -376,75 +192,38 @@ footer{
 <div class="grid">
  <div class="card" onclick="openPanel(0,event)">
   <img src="https://smartstepautomation.com/images/smart_rgb_strip.webp" alt="Éclairage connecté">
-  <div class="info">
-   <strong>ÉCLAIRAGE</strong>
-   <small>Philips Hue · Ambiances lumineuses</small>
-   <span>EXPLORER →</span>
-  </div>
+  <div class="info"><strong>ÉCLAIRAGE</strong><small>Philips Hue · Ambiances lumineuses</small><span>EXPLORER →</span></div>
  </div>
  <div class="card" onclick="openPanel(1,event)">
   <img src="https://digilife.ca/cdn/shop/files/a-large-samsung-tv-mounted-on-a-feature-wall-in-a-high-end-living-room-screen-glowing-softly-ambient-lighting-dimmed-to-a-warm-tone-neutral-furniture-no-people-architectural-interior.png?v=1774058925&width=3840" alt="Télévision du salon">
-  <div class="info">
-   <strong>TV SALON</strong>
-   <small>Samsung Neo QLED · Salon</small>
-   <span>EXPLORER →</span>
-  </div>
+  <div class="info"><strong>TV SALON</strong><small>Samsung Neo QLED · Salon</small><span>EXPLORER →</span></div>
  </div>
  <div class="card" onclick="openPanel(2,event)">
-  <img
-   src="https://www.passion-store.fr/media/cache/default/media/image/504d8f42-amenagement-veranda-salle-de-jeu.jpg.webp"
-   alt="Télévision de la véranda"
-   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900'">
-  <div class="info">
-   <strong>TV VÉRANDA</strong>
-   <small>Samsung · Véranda</small>
-   <span>EXPLORER →</span>
-  </div>
+  <img src="https://www.passion-store.fr/media/cache/default/media/image/504d8f42-amenagement-veranda-salle-de-jeu.jpg.webp" alt="Télévision de la véranda" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900'">
+  <div class="info"><strong>TV VÉRANDA</strong><small>Samsung · Véranda</small><span>EXPLORER →</span></div>
  </div>
  <div class="card" onclick="openPanel(3,event)">
   <img src="https://irp.cdn-website.com/1e8d977f/dms3rep/multi/a-photograph-showcases-the-opulent-inter_gUx1VO_mRCe0rH4U26NsQw_BybNu9b7RiCHrcWGZZu0KQ.png" alt="Cinéma maison">
-  <div class="info">
-   <strong>CINÉMA</strong>
-   <small>Onkyo · Home cinéma 5.1.2</small>
-   <span>EXPLORER →</span>
-  </div>
+  <div class="info"><strong>CINÉMA</strong><small>Onkyo · Home cinéma 5.1.2</small><span>EXPLORER →</span></div>
  </div>
  <div class="card" onclick="openPanel(4,event)">
   <img src="https://assets-global.website-files.com/637bd7ef1947aa268ff1c2ef/63dc2686697432297305eb96_network-02.jpg" alt="Réseau et équipements">
-  <div class="info">
-   <strong>FREEBOX & RÉSEAU</strong>
-   <small>Freebox Pop · Connexion</small>
-   <span>EXPLORER →</span>
-  </div>
+  <div class="info"><strong>FREEBOX & RÉSEAU</strong><small>Freebox Pop · Connexion</small><span>EXPLORER →</span></div>
  </div>
  <div class="card" onclick="openPanel(5,event)">
-  <img
-   src="https://www.simplifitech.ai/security_img.png"
-   alt="Caméra de surveillance"
-   onerror="this.onerror=null;this.src='https://srikrishnatechnologies.com/images/cctv.png'">
-  <div class="info">
-   <strong>CAMÉRA</strong>
-   <small>Surveillance · Sécurité</small>
-   <span>EXPLORER →</span>
-  </div>
+  <img src="https://www.simplifitech.ai/security_img.png" alt="Caméra de surveillance" onerror="this.onerror=null;this.src='https://srikrishnatechnologies.com/images/cctv.png'">
+  <div class="info"><strong>CAMÉRA</strong><small>Surveillance · Sécurité</small><span>EXPLORER →</span></div>
  </div>
  <div class="card" onclick="openPanel(6,event)">
   <img src="https://images.squarespace-cdn.com/content/v1/5b55f2603c3a531b13fe540a/1533648543452-02Z3GAZL57YIYP74KJ4Q/EV_by_TomislavVukosav%2B%283%2Bvon%2B13%29.jpg" alt="Maison contemporaine">
-  <div class="info">
-   <strong>MAISON & MÉTÉO</strong>
-   <small>Extérieur · Informations</small>
-   <span>EXPLORER →</span>
-  </div>
+  <div class="info"><strong>MAISON & MÉTÉO</strong><small>Extérieur · Informations</small><span>EXPLORER →</span></div>
  </div>
 </div>
 <div class="banner">
  <strong>♛ UNIVERSAL CONTROL ♛</strong>
  <p>Votre maison. Votre univers. Un seul contrôle.</p>
 </div>
-<footer>
- UNIVERSAL CONTROL · HOME AUTOMATION
-</footer>
-<!-- ÉCRAN DES CATÉGORIES -->
+<footer>UNIVERSAL CONTROL · HOME AUTOMATION</footer>
 <div class="category-screen" id="categoryScreen">
  <div class="category-background" id="categoryBackground"></div>
  <div class="category-content">
@@ -522,24 +301,24 @@ function openPanel(index,event){
   x=event.clientX;
   y=event.clientY;
  }
- wave.style.left=x+"px";
- wave.style.top=y+"px";
+ wave.style.setProperty("--wave-x",x+"px");
+ wave.style.setProperty("--wave-y",y+"px");
  wave.classList.remove("play");
  void wave.offsetWidth;
  wave.classList.add("play");
+ document.getElementById("panelTitle").textContent=section.title;
+ document.getElementById("panelDescription").textContent=section.description;
+ document.getElementById("panelDetails").textContent=section.details;
+ document.getElementById("categoryBackground").style.backgroundImage=
+  "url('"+section.image+"')";
  setTimeout(function(){
-  document.getElementById("panelTitle").textContent=section.title;
-  document.getElementById("panelDescription").textContent=section.description;
-  document.getElementById("panelDetails").textContent=section.details;
-  document.getElementById("categoryBackground").style.backgroundImage=
-   "url('"+section.image+"')";
   document.getElementById("categoryScreen").classList.add("open");
   document.body.style.overflow="hidden";
-  opening=false;
- },350);
+ },450);
  setTimeout(function(){
   wave.classList.remove("play");
- },1100);
+  opening=false;
+ },1400);
 }
 function closePanel(){
  document.getElementById("categoryScreen").classList.remove("open");
@@ -549,11 +328,8 @@ function closePanel(){
 function updateDate(){
  document.getElementById("date").textContent=
  new Date().toLocaleString("fr-FR",{
-  weekday:"long",
-  day:"numeric",
-  month:"long",
-  hour:"2-digit",
-  minute:"2-digit"
+  weekday:"long",day:"numeric",month:"long",
+  hour:"2-digit",minute:"2-digit"
  });
 }
 document.addEventListener("keydown",function(event){
